@@ -1,9 +1,9 @@
 # GameVault contributor instructions
 
 ## Purpose and current stage
-GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Only the uv scaffold exists; the ten features below are planned, not implemented.
+GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. The game model and validation are implemented and tested; the application features below are still planned.
 
-The current task is documentation and setup review only. Wait for the user's approval before implementing Phase 2. Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
+Phase 2 has begun with the game model and validation. Stop for review after this section before implementing JSON storage. Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
 
 ## Approved features
 1. Add, edit, and remove games.
@@ -28,7 +28,7 @@ uv run pytest --version
 uv run gamevault
 uv run pytest
 ```
-Currently `gamevault` only prints the generated greeting and there are no tests. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
+Currently `gamevault` only prints the generated greeting. Model tests live in `tests/test_models.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
 
 ## Architecture
 Use the existing `src/gamevault/` package. Proposed responsibilities:
@@ -57,9 +57,9 @@ Use a JSON object containing `next_id` and `games`. Persist `next_id` so deletin
 Use `library.json` as the planned local default. Missing files mean an empty library; malformed JSON or invalid stored data must produce a clear error without overwriting the original. Save with a temporary file beside the target and atomic replacement where supported. Handle filesystem errors clearly. Never use a real personal library in tests. Concurrent writers are outside scope.
 
 ## Style and scope
-Use simple, beginner-readable Python: clear snake_case names, small focused functions, direct control flow, and useful type hints/docstrings. Explain nonobvious decisions with short comments. Avoid unnecessary abstractions.
+Use simple, beginner-readable Python: clear snake_case names, small focused functions, direct control flow, and useful type hints/docstrings. The user does not need inline notes; avoid unnecessary comments and abstractions.
 
-Do not introduce databases, external APIs, authentication, cloud services, game launching, automatic playtime tracking, or a graphical interface. Do not modify unrelated coursework, credentials, or personal library data. Before changing configuration, inspect it and stay within the authorized phase. Ensure local library files, temporary saves, environment files, and test caches are ignored before using them; the current ignore file needs review.
+Do not introduce databases, external APIs, authentication, cloud services, game launching, automatic playtime tracking, or a graphical interface. Do not modify unrelated coursework, credentials, or personal library data. Before changing configuration, inspect it and stay within the authorized phase. Keep local library files, temporary saves, environment files, and test caches ignored; review ignore rules if storage filenames change.
 
 ## Tests and verification
 Target about 20 meaningful tests; the course minimum is five tests covering core logic. Cover CRUD, duplicates, validation boundaries, stable IDs after deletion, JSON round trips, missing/corrupt files, failed saves, empty results, statistics, and recommendations. Use pytest `tmp_path` for storage tests. Make random behavior testable without fragile probabilistic assertions.
@@ -67,8 +67,8 @@ Target about 20 meaningful tests; the course minimum is five tests covering core
 Run the relevant tests during a phase and the complete suite before reporting completion. Report actual commands, outcomes, and limitations; never invent results. Do not treat a no-tests result as a passing suite. In Phase 7 configure GitHub Actions to install locked dependencies and run all tests on every push to `main`.
 
 ## Incremental roadmap
-1. Initialization and documentation (current).
-2. Data models and JSON storage.
+1. Initialization and documentation.
+2. Data models and JSON storage (current; model section implemented).
 3. Core library management.
 4. Direct CLI commands and Rich output.
 5. Statistics and recommendations.

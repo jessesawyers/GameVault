@@ -8,3 +8,15 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local application data
+library.json
+library.json.tmp
+
+# Local environment
+.env
+
+# Test output
+.pytest_cache/
+.coverage
+htmlcov/
