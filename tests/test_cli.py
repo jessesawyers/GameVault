@@ -142,3 +142,28 @@ def test_decimal_rating_and_unknown_hours_round_trip(tmp_path, capsys, monkeypat
     assert load_library(tmp_path / "library.json").games[0].hours_played == 0
     assert main(prefix + ["edit", "1", "--unknown-hours"]) == 0
     assert load_library(tmp_path / "library.json").games[0].hours_played is None
+
+
+def test_stats_and_recommend_are_read_only(tmp_path, capsys, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "200")
+    path = tmp_path / "library.json"
+    prefix = ["--data", str(path)]
+    main(prefix + add_arguments() + ["--unknown-hours", "--rating", "8.1"])
+    original = path.read_bytes()
+    assert main(prefix + ["stats"]) == 0
+    output = capsys.readouterr().out
+    assert "GameVault Statistics" in output
+    assert "Games with unrecorded playtime" in output
+    assert "8.10/10" in output
+    assert main(prefix + ["recommend", "--platform", "PC", "--genre", "Roguelike"]) == 0
+    assert "Hades" in capsys.readouterr().out
+    assert main(prefix + ["recommend", "--platform", "Xbox"]) == 0
+    assert "No matching backlog games found." in capsys.readouterr().out
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("command", ["stats", "recommend"])
+def test_read_only_commands_do_not_create_missing_library(tmp_path, capsys, command):
+    path = tmp_path / "library.json"
+    assert main(["--data", str(path), command]) == 0
+    assert not path.exists()

@@ -5,9 +5,10 @@ from pathlib import Path
 
 from rich.console import Console
 
-from gamevault.display import display_games
-from gamevault.library import SORT_FIELDS, add_game, edit_game, find_games, remove_game
+from gamevault.display import display_games, display_stats
+from gamevault.library import SORT_FIELDS, add_game, edit_game, find_games, recommend_game, remove_game
 from gamevault.models import STATUSES
+from gamevault.stats import calculate_stats
 from gamevault.storage import DEFAULT_PATH, StorageError, load_library, save_library
 
 
@@ -52,6 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
     list_parser.add_argument("--status", choices=STATUSES)
     list_parser.add_argument("--sort", dest="sort_by", choices=sorted(SORT_FIELDS), default="title")
     list_parser.add_argument("--descending", action="store_true")
+
+    commands.add_parser("stats", help="Show library statistics")
+    recommend_parser = commands.add_parser("recommend", help="Pick a random backlog game")
+    recommend_parser.add_argument("--platform")
+    recommend_parser.add_argument("--genre")
     return parser
 
 
@@ -71,6 +77,17 @@ def main(argv: list[str] | None = None) -> int:
         library = load_library(path)
         if command == "list":
             display_games(find_games(library, **options), console)
+            return 0
+        if command == "stats":
+            display_stats(calculate_stats(library), console)
+            return 0
+        if command == "recommend":
+            game = recommend_game(library, **options)
+            if game is None:
+                console.print("No matching backlog games found.")
+            else:
+                console.print("Your backlog pick:")
+                display_games([game], console)
             return 0
         if command == "add":
             game = add_game(library, **options)

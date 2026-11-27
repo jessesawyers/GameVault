@@ -1,6 +1,7 @@
 """Manage games independently of terminal input and output."""
 
 from dataclasses import replace
+import random
 
 from gamevault.models import Game, LibraryData, STATUSES, required_text
 
@@ -108,3 +109,12 @@ def find_games(
     sortable_results = [game for game in results if getattr(game, sort_by) is not None]
     missing_values = [game for game in results if getattr(game, sort_by) is None]
     return sorted(sortable_results, key=sort_key, reverse=descending) + missing_values
+
+
+def recommend_game(
+    library: LibraryData,
+    platform: str | None = None,
+    genre: str | None = None,
+) -> Game | None:
+    candidates = find_games(library, platform=platform, genre=genre, status="backlog")
+    return random.choice(candidates) if candidates else None

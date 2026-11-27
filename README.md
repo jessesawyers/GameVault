@@ -2,7 +2,7 @@
 
 GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, manage your backlog, record playtime and ratings, and search or filter your library.
 
-Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Statistics, recommendations, and an interactive menu are also planned. Epic and Xbox imports may be explored later.
+Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. You can view library statistics and get a random backlog recommendation. An interactive menu is still planned.
 
 ## Installation
 
@@ -68,6 +68,18 @@ uv run gamevault --data "my-library.json" list
 ```
 
 The containing folder must already exist. Invalid inputs or unreadable library files produce an error; corrupted files are preserved. Keep personal library files out of Git, including any custom filenames you choose.
+
+View statistics or get a backlog recommendation:
+
+```text
+uv run gamevault stats
+uv run gamevault recommend
+uv run gamevault recommend --platform "Steam" --genre "RPG"
+```
+
+Statistics show total games, recorded hours, unrecorded-playtime counts, average rating, completion percentage, and counts by status, platform, and genre. Unknown playtime is excluded from the hours total; unrated games are excluded from the average rating. Completion is completed games divided by all games. Combined platform labels such as `Steam / Xbox` are counted as their own category.
+
+Recommendations randomly select a game marked `backlog`, with optional exact platform and genre filters that ignore case. If none qualify, GameVault prints `No matching backlog games found.` Neither command changes your library.
 
 ## Tests
 
