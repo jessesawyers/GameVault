@@ -1,9 +1,9 @@
 # GameVault contributor instructions
 
 ## Purpose and current stage
-GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Models, validation, and JSON storage are implemented and tested; library operations and the interfaces are still planned.
+GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Models, validation, JSON storage, and core library operations are implemented and tested; interfaces, statistics, and recommendations are still planned.
 
-Phase 2 (models and JSON storage) is implemented. Stop for review before Phase 3 (core library management). Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
+Phase 3 (core library management) is implemented. Stop for review before Phase 4 (CLI and Rich output). Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
 
 ## Approved features
 1. Add, edit, and remove games.
@@ -28,7 +28,7 @@ uv run pytest --version
 uv run gamevault
 uv run pytest
 ```
-Currently `gamevault` only prints the generated greeting. Model and storage tests live in `tests/test_models.py` and `tests/test_storage.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
+Currently `gamevault` only prints the generated greeting. Tests live in `tests/test_models.py`, `tests/test_storage.py`, and `tests/test_library.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
 
 ## Architecture
 Use the existing `src/gamevault/` package. Proposed responsibilities:
@@ -49,7 +49,9 @@ Use the existing `src/gamevault/` package. Proposed responsibilities:
 
 Keep business logic independent of prompts and Rich output. Both interfaces must call the same underlying functionality. The current console script points to `gamevault:main`; update it deliberately when implementing the entry point.
 
-`models.py` provides `Game` and `LibraryData` (default: next_id=1, empty games list). Storage exposes `load_library(path)` and `save_library(library, path)`, defaulting to `library.json`, and raises `StorageError` on invalid data or file errors. Stored games require all fields. Missing files return an empty library without creating a file. Saving revalidates mutable games and checks existing data before replacing it. A preexisting `.tmp` file causes an error and is preserved. Do not reset `next_id` when games are removed; ID allocation belongs in Phase 3.
+`models.py` provides `Game` and `LibraryData` (default: next_id=1, empty games list). Storage exposes `load_library(path)` and `save_library(library, path)`, defaulting to `library.json`, and raises `StorageError` on invalid data or file errors. Stored games require all fields. Missing files return an empty library without creating a file. Saving revalidates mutable games and checks existing data before replacing it. A preexisting `.tmp` file causes an error and is preserved.
+
+`library.py` exposes `add_game`, `get_game`, `edit_game`, `remove_game`, and `find_games`, each taking LibraryData first. Mutations happen in memory; callers explicitly save afterward. IDs are allocated only after successful validation and never reset on deletion. Edits use a validated replacement and preserve ID/date added. Business errors raise ValueError. Title search is a case-insensitive substring; platform/genre filters are case-insensitive exact matches; status uses the defined lowercase values. Filters combine with AND. Sorting defaults to title, supports descending order, leaves unrated games last, and does not reorder the stored list. Interfaces should use these functions rather than directly editing game attributes.
 
 ## Data and validation
 Each game has a unique positive integer ID, title, platform, genre, status, hours played, optional integer rating (1–10), date added, and optional notes. Status is one of `backlog`, `playing`, `completed`, or `dropped`.
@@ -70,8 +72,8 @@ Run the relevant tests during a phase and the complete suite before reporting co
 
 ## Incremental roadmap
 1. Initialization and documentation.
-2. Data models and JSON storage (implemented; awaiting review).
-3. Core library management.
+2. Data models and JSON storage (implemented).
+3. Core library management (implemented; awaiting review).
 4. Direct CLI commands and Rich output.
 5. Statistics and recommendations.
 6. Interactive terminal menu.
@@ -86,4 +88,4 @@ Source: https://bgreenwell.github.io/is4010-website/project.html (reviewed Novem
 
 Deliver a standalone CLI built from scratch in a public GitHub repository created for this project, with meaningful ongoing commits. README must explain purpose, installation, usage, expected output, and at least two or three realistic examples. Include at least five meaningful pytest tests and a passing GitHub Actions workflow on pushes to `main`.
 
-Keep root `AGENTS.md` forward-looking and root `AI_USAGE.md` an honest account of tools, contributions, mistakes caught, and lessons. Never fabricate reflections or claim the user reviewed code without confirmation. The student must understand and be able to explain every submitted line. Submit the public repository link through Canvas; Canvas provides the exact deadline.
+Keep root `AGENTS.md` forward-looking and root `AI_USAGE.md` a concise, factual summary of AI assistance and the student's contributions. Summarize tools and development areas rather than logging every phase, command, or environment error. Include concrete corrections and lessons when relevant; never fabricate reflections or claim the user reviewed code without confirmation. The student must understand and be able to explain every submitted line. Submit the public repository link through Canvas; Canvas provides the exact deadline.
