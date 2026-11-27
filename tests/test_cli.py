@@ -125,3 +125,20 @@ def test_module_entry_point_and_exit_codes(tmp_path):
     assert result.returncode == 1
     assert "No game found with ID 99" in result.stderr
     assert "Traceback" not in result.stderr
+
+
+def test_decimal_rating_and_unknown_hours_round_trip(tmp_path, capsys, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "220")
+    prefix = ["--data", str(tmp_path / "library.json")]
+    assert main(prefix + add_arguments() + ["--rating", "8.1", "--unknown-hours"]) == 0
+    game = load_library(tmp_path / "library.json").games[0]
+    assert game.rating == 8.1
+    assert game.hours_played is None
+    assert main(prefix + ["list"]) == 0
+    output = capsys.readouterr().out
+    assert "Not recorded" in output
+    assert "8.1" in output
+    assert main(prefix + ["edit", "1", "--hours", "0"]) == 0
+    assert load_library(tmp_path / "library.json").games[0].hours_played == 0
+    assert main(prefix + ["edit", "1", "--unknown-hours"]) == 0
+    assert load_library(tmp_path / "library.json").games[0].hours_played is None

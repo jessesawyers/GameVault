@@ -147,3 +147,11 @@ def test_unrated_games_sort_last(library, descending, expected):
 def test_invalid_search_options_are_rejected(library, options):
     with pytest.raises(ValueError):
         find_games(library, **options)
+
+
+@pytest.mark.parametrize("descending", [False, True])
+def test_unknown_hours_sort_last_without_losing_zero(library, descending):
+    edit_game(library, 1, hours_played=None)
+    results = find_games(library, sort_by="hours_played", descending=descending)
+    assert results[-1].hours_played is None
+    assert [game.hours_played for game in results[:-1]] == ([5, 0] if descending else [0, 5])

@@ -36,8 +36,8 @@ def add_game(
     platform: str,
     genre: str,
     status: str = "backlog",
-    hours_played: float = 0.0,
-    rating: int | None = None,
+    hours_played: float | None = 0.0,
+    rating: float | None = None,
     notes: str | None = None,
 ) -> Game:
     game = Game(

@@ -20,3 +20,6 @@ library.json.tmp
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Private import work and library backups
+/work/

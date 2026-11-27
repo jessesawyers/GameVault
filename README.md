@@ -49,7 +49,9 @@ Update a game using its ID from the table:
 uv run gamevault edit 1 --status playing --hours 12.5 --rating 9 --notes "Finish the story"
 ```
 
-This prints `Updated game 1: Hades.` Hours replace the total rather than adding to it. Status must be `backlog`, `playing`, `completed`, or `dropped`; ratings are integers from 1 to 10. Use `--clear-rating` or `--clear-notes` when editing to remove those values.
+This prints `Updated game 1: Hades.` Hours replace the total rather than adding to it. Status must be `backlog`, `playing`, `completed`, or `dropped`; ratings range from 1 to 10 and allow decimals such as `8.1`. Use `--clear-rating` or `--clear-notes` when editing to remove those values.
+
+Use `--unknown-hours` instead of `--hours` when adding or editing a game whose playtime is unavailable. It displays as `Not recorded`, separately from zero hours. Unknown hours sort last in either direction.
 
 Remove a game:
 

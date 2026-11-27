@@ -50,7 +50,7 @@ def test_each_supported_status_is_accepted(status):
     assert game.status == status
 
 
-@pytest.mark.parametrize("rating", [None, 1, 10])
+@pytest.mark.parametrize("rating", [None, 1, 8.1, 10])
 def test_rating_boundaries_are_accepted(rating):
     game = Game(1, "Hades", "PC", "Roguelike", rating=rating)
     assert game.rating == rating
@@ -85,7 +85,8 @@ def test_empty_notes_are_optional(notes):
         ("hours_played", 10**400, "Hours played"),
         ("rating", 0, "Rating"),
         ("rating", 11, "Rating"),
-        ("rating", 5.5, "Rating"),
+        ("rating", float("nan"), "Rating"),
+        ("rating", float("inf"), "Rating"),
         ("rating", True, "Rating"),
         ("rating", "5", "Rating"),
         ("date_added", "2025-02-29", "Date added"),

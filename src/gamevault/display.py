@@ -19,7 +19,7 @@ def display_games(games: list[Game], console: Console) -> None:
     for game in games:
         values = (
             str(game.id), game.title, game.platform, game.genre, game.status,
-            f"{game.hours_played:g}",
+            f"{game.hours_played:g}" if game.hours_played is not None else "Not recorded",
             str(game.rating) if game.rating is not None else "-",
             game.date_added, game.notes or "-",
         )

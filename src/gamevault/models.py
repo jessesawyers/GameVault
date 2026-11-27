@@ -21,8 +21,8 @@ class Game:
     platform: str
     genre: str
     status: str = "backlog"
-    hours_played: float = 0.0
-    rating: int | None = None
+    hours_played: float | None = 0.0
+    rating: float | None = None
     date_added: str = field(default_factory=lambda: date.today().isoformat())
     notes: str | None = None
 
@@ -37,18 +37,19 @@ class Game:
         if not isinstance(self.status, str) or self.status not in STATUSES:
             raise ValueError(f"Status must be one of: {', '.join(STATUSES)}.")
 
-        if type(self.hours_played) not in (int, float):
-            raise ValueError("Hours played must be a finite, nonnegative number.")
-        try:
-            valid_hours = isfinite(self.hours_played) and self.hours_played >= 0
-        except OverflowError:
-            valid_hours = False
-        if not valid_hours:
-            raise ValueError("Hours played must be a finite, nonnegative number.")
+        if self.hours_played is not None:
+            if type(self.hours_played) not in (int, float):
+                raise ValueError("Hours played must be a finite, nonnegative number or None.")
+            try:
+                valid_hours = isfinite(self.hours_played) and self.hours_played >= 0
+            except OverflowError:
+                valid_hours = False
+            if not valid_hours:
+                raise ValueError("Hours played must be a finite, nonnegative number or None.")
 
         if self.rating is not None:
-            if type(self.rating) is not int or not 1 <= self.rating <= 10:
-                raise ValueError("Rating must be an integer from 1 to 10.")
+            if type(self.rating) not in (int, float) or not 1 <= self.rating <= 10:
+                raise ValueError("Rating must be a number from 1 to 10.")
 
         if not isinstance(self.date_added, str):
             raise ValueError("Date added must be a valid date in YYYY-MM-DD format.")

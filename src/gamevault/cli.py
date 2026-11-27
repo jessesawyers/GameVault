@@ -16,9 +16,12 @@ def add_game_arguments(parser: argparse.ArgumentParser, editing: bool = False) -
     parser.add_argument("--platform", required=not editing)
     parser.add_argument("--genre", required=not editing)
     parser.add_argument("--status", choices=STATUSES)
-    parser.add_argument("--hours", dest="hours_played", type=float, help="Total hours played")
+    hours = parser.add_mutually_exclusive_group()
+    hours.add_argument("--hours", dest="hours_played", type=float, help="Total hours played")
+    hours.add_argument("--unknown-hours", dest="hours_played", action="store_const",
+                       const=None, help="Mark playtime as Not recorded")
     ratings = parser.add_mutually_exclusive_group()
-    ratings.add_argument("--rating", type=int, help="Personal rating from 1 to 10")
+    ratings.add_argument("--rating", type=float, help="Personal rating from 1 to 10 (decimals allowed)")
     notes = parser.add_mutually_exclusive_group()
     notes.add_argument("--notes")
     if editing:
