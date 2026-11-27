@@ -1,9 +1,9 @@
 # GameVault contributor instructions
 
 ## Purpose and current stage
-GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. The game model and validation are implemented and tested; the application features below are still planned.
+GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Models, validation, and JSON storage are implemented and tested; library operations and the interfaces are still planned.
 
-Phase 2 has begun with the game model and validation. Stop for review after this section before implementing JSON storage. Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
+Phase 2 (models and JSON storage) is implemented. Stop for review before Phase 3 (core library management). Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
 
 ## Approved features
 1. Add, edit, and remove games.
@@ -28,7 +28,7 @@ uv run pytest --version
 uv run gamevault
 uv run pytest
 ```
-Currently `gamevault` only prints the generated greeting. Model tests live in `tests/test_models.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
+Currently `gamevault` only prints the generated greeting. Model and storage tests live in `tests/test_models.py` and `tests/test_storage.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
 
 ## Architecture
 Use the existing `src/gamevault/` package. Proposed responsibilities:
@@ -49,6 +49,8 @@ Use the existing `src/gamevault/` package. Proposed responsibilities:
 
 Keep business logic independent of prompts and Rich output. Both interfaces must call the same underlying functionality. The current console script points to `gamevault:main`; update it deliberately when implementing the entry point.
 
+`models.py` provides `Game` and `LibraryData` (default: next_id=1, empty games list). Storage exposes `load_library(path)` and `save_library(library, path)`, defaulting to `library.json`, and raises `StorageError` on invalid data or file errors. Stored games require all fields. Missing files return an empty library without creating a file. Saving revalidates mutable games and checks existing data before replacing it. A preexisting `.tmp` file causes an error and is preserved. Do not reset `next_id` when games are removed; ID allocation belongs in Phase 3.
+
 ## Data and validation
 Each game has a unique positive integer ID, title, platform, genre, status, hours played, optional integer rating (1–10), date added, and optional notes. Status is one of `backlog`, `playing`, `completed`, or `dropped`.
 
@@ -68,7 +70,7 @@ Run the relevant tests during a phase and the complete suite before reporting co
 
 ## Incremental roadmap
 1. Initialization and documentation.
-2. Data models and JSON storage (current; model section implemented).
+2. Data models and JSON storage (implemented; awaiting review).
 3. Core library management.
 4. Direct CLI commands and Rich output.
 5. Statistics and recommendations.

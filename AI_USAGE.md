@@ -19,5 +19,10 @@ At the user's request, Codex implemented a simple Game dataclass with defaults, 
 
 Verification: `uv run --locked pytest` passed all 41 test cases on Python 3.12.14. Cases cover valid inputs, boundaries, invalid values, and an invalid dataclass replacement preserving the original game. The restricted uv cache again caused a permission error; retrying with normal cache access succeeded. JSON storage and the interfaces are not implemented in this section. Codex has not committed or pushed these changes.
 
+## Phase 2, section 2: JSON storage
+The user reported committing and pushing the model section and authorized the next step. Codex added LibraryData, JSON loading/saving, validation of stored fields and library consistency, and storage tests using pytest temporary directories. Saves validate mutable games again, preserve next_id, refuse to overwrite invalid existing files, and use temporary-file replacement. Tests cover round trips, corrupted data, duplicates, missing files, and filesystem failures. No dependencies were added, and the CLI remains the scaffold.
+
+Verification: `uv run --locked pytest` passed all 66 cases (41 model cases and 25 storage cases). Review identified that write encoding failures and temporary-file cleanup errors also needed clear StorageError messages; these were handled before final verification. No commit or push was performed by Codex.
+
 ## Review and lessons still to complete
-The model section is awaiting student review. Before submission, add concrete examples of AI suggestions accepted or changed, mistakes found through tests or manual review, and the student's own reflection on what to do differently. Do not invent mistakes or reflections to fill this section.
+The storage section is awaiting student review. Before submission, add concrete examples of AI suggestions accepted or changed, mistakes found through tests or manual review, and the student's own reflection on what to do differently. Do not invent mistakes or reflections to fill this section.

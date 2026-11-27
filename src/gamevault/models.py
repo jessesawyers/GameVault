@@ -65,3 +65,30 @@ class Game:
             if not isinstance(self.notes, str):
                 raise ValueError("Notes must be text or None.")
             self.notes = self.notes.strip() or None
+
+
+@dataclass
+class LibraryData:
+    next_id: int = 1
+    games: list[Game] = field(default_factory=list)
+
+    def validate(self) -> None:
+        if type(self.next_id) is not int or self.next_id < 1:
+            raise ValueError("Next ID must be a positive integer.")
+        if not isinstance(self.games, list):
+            raise ValueError("Games must be a list.")
+
+        ids = set()
+        titles_and_platforms = set()
+        for game in self.games:
+            if not isinstance(game, Game):
+                raise ValueError("Each library entry must be a Game.")
+            if game.id in ids:
+                raise ValueError("Game IDs must be unique.")
+            if game.id >= self.next_id:
+                raise ValueError("Next ID must be greater than every game ID.")
+            key = (game.title.strip().casefold(), game.platform.strip().casefold())
+            if key in titles_and_platforms:
+                raise ValueError("Duplicate title and platform combination.")
+            ids.add(game.id)
+            titles_and_platforms.add(key)

@@ -6,7 +6,7 @@ You will be able to add, edit, and remove games; search and filter your library;
 
 Your library will be saved locally in a JSON file, so no account or internet connection is needed to use the application. You will interact with it through a terminal menu or direct commands. Playtime and ratings are entered manually.
 
-**Development status:** The game model and validation are implemented and tested. Storage and application commands are not available yet. The instructions below run the initial project; the example commands describe the planned interface.
+**Development status:** Game models, validation, and JSON saving/loading are implemented and tested. Application commands are not available yet. The instructions below run the initial project; the example commands describe the planned interface.
 
 ## Installation
 
