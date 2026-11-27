@@ -2,7 +2,7 @@
 
 GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, manage your backlog, record playtime and ratings, and search or filter your library.
 
-Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually; an optional local Steam import is planned. Statistics, recommendations, and an interactive menu are also planned. Epic and Xbox imports may be explored later.
+Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Statistics, recommendations, and an interactive menu are also planned. Epic and Xbox imports may be explored later.
 
 ## Installation
 
