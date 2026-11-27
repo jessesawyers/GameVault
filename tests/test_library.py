@@ -11,7 +11,7 @@ from gamevault.storage import load_library, save_library
 def library():
     data = LibraryData()
     add_game(data, "Hades", "PC", "Roguelike", hours_played=12, rating=9)
-    add_game(data, "Celeste", "Switch", "Platformer", status="completed", rating=10)
+    add_game(data, "Celeste", "Switch", "Platformer", rating=10)
     add_game(data, "Portal 2", "PC", "Puzzle", hours_played=5)
     return data
 
@@ -22,7 +22,6 @@ def test_add_assigns_id_and_normalizes_fields():
     assert game.id == 1
     assert game.title == "Hades"
     assert game.platform == "PC"
-    assert game.status == "backlog"
     assert data.games == [game]
     assert data.next_id == 2
 
@@ -50,14 +49,13 @@ def test_invalid_add_does_not_consume_id(library):
 def test_edit_updates_details_and_preserves_identity(library):
     original = get_game(library, 1)
     updated = edit_game(library, 1, title=" Hades II ", platform="Switch",
-                        genre="Action", status="playing", hours_played=20.5,
+                        genre="Action", hours_played=20.5,
                         rating=8, notes=" Continue later ")
     assert updated.id == original.id
     assert updated.date_added == original.date_added
     assert updated.title == "Hades II"
     assert updated.platform == "Switch"
     assert updated.genre == "Action"
-    assert updated.status == "playing"
     assert updated.hours_played == 20.5
     assert updated.rating == 8
     assert updated.notes == "Continue later"
@@ -111,14 +109,14 @@ def test_missing_or_invalid_id_is_rejected(library, operation, game_id):
 
 def test_search_and_filters_can_be_combined(library):
     results = find_games(library, search=" AD ", platform=" pc ",
-                         genre=" ROGUELIKE ", status="backlog")
+                         genre=" ROGUELIKE ")
     assert [game.title for game in results] == ["Hades"]
 
 
 def test_filters_require_exact_platform_and_genre(library):
     assert find_games(library, platform="P") == []
     assert find_games(library, genre="Rogue") == []
-    assert [game.title for game in find_games(library, status="completed")] == ["Celeste"]
+    assert [game.title for game in find_games(library, platform="Switch")] == ["Celeste"]
 
 
 def test_search_returns_empty_list_for_no_matches(library):
@@ -141,7 +139,7 @@ def test_unrated_games_sort_last(library, descending, expected):
 
 
 @pytest.mark.parametrize("options", [
-    {"sort_by": "unknown"}, {"status": "finished"}, {"search": " "},
+    {"sort_by": "unknown"}, {"search": " "},
     {"platform": ""}, {"genre": " "},
 ])
 def test_invalid_search_options_are_rejected(library, options):

@@ -6,14 +6,13 @@ import pytest
 from gamevault.models import Game
 
 
-def test_new_game_has_backlog_defaults():
+def test_new_game_has_defaults():
     game = Game(id=1, title="Hades", platform="PC", genre="Roguelike")
 
     assert game.id == 1
     assert game.title == "Hades"
     assert game.platform == "PC"
     assert game.genre == "Roguelike"
-    assert game.status == "backlog"
     assert game.hours_played == 0
     assert game.rating is None
     assert game.date_added == date.today().isoformat()
@@ -26,7 +25,6 @@ def test_game_preserves_supplied_details_and_trims_text():
         title="  Pokémon Violet  ",
         platform=" Switch ",
         genre=" RPG ",
-        status="completed",
         hours_played=42.5,
         rating=10,
         date_added="2024-02-29",
@@ -37,17 +35,10 @@ def test_game_preserves_supplied_details_and_trims_text():
     assert game.title == "Pokémon Violet"
     assert game.platform == "Switch"
     assert game.genre == "RPG"
-    assert game.status == "completed"
     assert game.hours_played == 42.5
     assert game.rating == 10
     assert game.date_added == "2024-02-29"
     assert game.notes == "Finished the main story."
-
-
-@pytest.mark.parametrize("status", ["backlog", "playing", "completed", "dropped"])
-def test_each_supported_status_is_accepted(status):
-    game = Game(1, "Hades", "PC", "Roguelike", status=status)
-    assert game.status == status
 
 
 @pytest.mark.parametrize("rating", [None, 1, 8.1, 10])
@@ -75,8 +66,6 @@ def test_empty_notes_are_optional(notes):
         ("platform", 123, "Platform"),
         ("genre", "\t", "Genre"),
         ("genre", None, "Genre"),
-        ("status", "finished", "Status"),
-        ("status", None, "Status"),
         ("hours_played", -0.5, "Hours played"),
         ("hours_played", float("nan"), "Hours played"),
         ("hours_played", float("inf"), "Hours played"),

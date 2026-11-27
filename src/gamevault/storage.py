@@ -23,9 +23,9 @@ def library_from_dict(data: dict) -> LibraryData:
     game_fields = {item.name for item in fields(Game)}
     games = []
     for entry in data["games"]:
-        if not isinstance(entry, dict) or set(entry) != game_fields:
+        if not isinstance(entry, dict) or set(entry) - {"status"} != game_fields:
             raise ValueError("Each stored game must contain all game fields.")
-        games.append(Game(**entry))
+        games.append(Game(**{name: entry[name] for name in game_fields}))
 
     library = LibraryData(next_id=data["next_id"], games=games)
     library.validate()

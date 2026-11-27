@@ -3,14 +3,15 @@
 from dataclasses import replace
 import random
 
-from gamevault.models import Game, LibraryData, STATUSES, required_text
+from gamevault.models import Game, LibraryData, required_text
+from gamevault.genres import GENRE_RULES, genre_categories
 
 
 EDITABLE_FIELDS = {
-    "title", "platform", "genre", "status", "hours_played", "rating", "notes"
+    "title", "platform", "genre", "hours_played", "rating", "notes"
 }
 SORT_FIELDS = {
-    "id", "title", "platform", "genre", "status", "hours_played", "rating", "date_added"
+    "id", "title", "platform", "genre", "hours_played", "rating", "date_added"
 }
 
 
@@ -36,14 +37,13 @@ def add_game(
     title: str,
     platform: str,
     genre: str,
-    status: str = "backlog",
     hours_played: float | None = 0.0,
     rating: float | None = None,
     notes: str | None = None,
 ) -> Game:
     game = Game(
         id=library.next_id, title=title, platform=platform, genre=genre,
-        status=status, hours_played=hours_played, rating=rating, notes=notes,
+        hours_played=hours_played, rating=rating, notes=notes,
     )
     check_duplicate(library, game)
     library.games.append(game)
@@ -56,7 +56,7 @@ def edit_game(library: LibraryData, game_id: int, **changes) -> Game:
     if not changes:
         raise ValueError("Provide at least one field to edit.")
     if not set(changes).issubset(EDITABLE_FIELDS):
-        raise ValueError("Only title, platform, genre, status, hours_played, rating, and notes can be edited.")
+        raise ValueError("Only title, platform, genre, hours_played, rating, and notes can be edited.")
     updated = replace(original, **changes)
     check_duplicate(library, updated)
     index = library.games.index(original)
@@ -75,20 +75,25 @@ def find_games(
     search: str | None = None,
     platform: str | None = None,
     genre: str | None = None,
-    status: str | None = None,
     sort_by: str = "title",
     descending: bool = False,
+    category: str | None = None,
+    genre_contains: str | None = None,
 ) -> list[Game]:
     if sort_by not in SORT_FIELDS:
         raise ValueError(f"Sort field must be one of: {', '.join(sorted(SORT_FIELDS))}.")
-    if status is not None and status not in STATUSES:
-        raise ValueError(f"Status must be one of: {', '.join(STATUSES)}.")
     if search is not None:
         search = required_text(search, "Search").casefold()
     if platform is not None:
         platform = required_text(platform, "Platform").casefold()
     if genre is not None:
         genre = required_text(genre, "Genre").casefold()
+    if category is not None:
+        category = required_text(category, "Category").casefold()
+        if category not in {name.casefold() for name in GENRE_RULES}:
+            raise ValueError("Choose a supported genre category.")
+    if genre_contains is not None:
+        genre_contains = required_text(genre_contains, "Genre keyword").casefold()
 
     results = []
     for game in library.games:
@@ -98,7 +103,9 @@ def find_games(
             continue
         if genre is not None and genre != game.genre.casefold():
             continue
-        if status is not None and status != game.status:
+        if category is not None and category not in {name.casefold() for name in genre_categories(game.genre)}:
+            continue
+        if genre_contains is not None and genre_contains not in game.genre.casefold():
             continue
         results.append(game)
 
@@ -111,10 +118,22 @@ def find_games(
     return sorted(sortable_results, key=sort_key, reverse=descending) + missing_values
 
 
+def platform_matches(stored_platform: str, platform: str) -> bool:
+    return platform.strip().casefold() in {
+        name.strip().casefold() for name in stored_platform.split("/")
+    }
+
+
 def recommend_game(
     library: LibraryData,
     platform: str | None = None,
     genre: str | None = None,
+    category: str | None = None,
+    genre_contains: str | None = None,
 ) -> Game | None:
-    candidates = find_games(library, platform=platform, genre=genre, status="backlog")
+    candidates = find_games(library, genre=genre,
+                            category=category, genre_contains=genre_contains)
+    if platform is not None:
+        platform = required_text(platform, "Platform")
+        candidates = [game for game in candidates if platform_matches(game.platform, platform)]
     return random.choice(candidates) if candidates else None

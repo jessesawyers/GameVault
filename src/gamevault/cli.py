@@ -7,7 +7,8 @@ from rich.console import Console
 
 from gamevault.display import display_games, display_stats
 from gamevault.library import SORT_FIELDS, add_game, edit_game, find_games, recommend_game, remove_game
-from gamevault.models import STATUSES
+from gamevault.menu import run_menu
+from gamevault.genres import GENRE_RULES
 from gamevault.stats import calculate_stats
 from gamevault.storage import DEFAULT_PATH, StorageError, load_library, save_library
 
@@ -16,7 +17,6 @@ def add_game_arguments(parser: argparse.ArgumentParser, editing: bool = False) -
     parser.add_argument("--title", required=not editing)
     parser.add_argument("--platform", required=not editing)
     parser.add_argument("--genre", required=not editing)
-    parser.add_argument("--status", choices=STATUSES)
     hours = parser.add_mutually_exclusive_group()
     hours.add_argument("--hours", dest="hours_played", type=float, help="Total hours played")
     hours.add_argument("--unknown-hours", dest="hours_played", action="store_const",
@@ -50,30 +50,34 @@ def build_parser() -> argparse.ArgumentParser:
     list_parser.add_argument("--search", help="Search for part of a title")
     list_parser.add_argument("--platform")
     list_parser.add_argument("--genre")
-    list_parser.add_argument("--status", choices=STATUSES)
+    list_parser.add_argument("--category", type=str.casefold,
+                             choices=[name.casefold() for name in GENRE_RULES])
+    list_parser.add_argument("--genre-contains", help="Find a keyword in the original genre")
     list_parser.add_argument("--sort", dest="sort_by", choices=sorted(SORT_FIELDS), default="title")
     list_parser.add_argument("--descending", action="store_true")
 
     commands.add_parser("stats", help="Show library statistics")
-    recommend_parser = commands.add_parser("recommend", help="Pick a random backlog game")
+    recommend_parser = commands.add_parser("recommend", help="Pick a random game")
     recommend_parser.add_argument("--platform")
     recommend_parser.add_argument("--genre")
+    recommend_parser.add_argument("--category", type=str.casefold,
+                                  choices=[name.casefold() for name in GENRE_RULES])
+    recommend_parser.add_argument("--genre-contains", help="Find a keyword in the original genre")
+    commands.add_parser("menu", help="Open the interactive menu")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command is None:
-        parser.print_help()
-        return 0
-
     console = Console()
     errors = Console(stderr=True)
     options = vars(args).copy()
     path = options.pop("data")
     command = options.pop("command")
     try:
+        if command is None or command == "menu":
+            return run_menu(path)
         library = load_library(path)
         if command == "list":
             display_games(find_games(library, **options), console)
@@ -84,9 +88,9 @@ def main(argv: list[str] | None = None) -> int:
         if command == "recommend":
             game = recommend_game(library, **options)
             if game is None:
-                console.print("No matching backlog games found.")
+                console.print("No matching games found.")
             else:
-                console.print("Your backlog pick:")
+                console.print("Your game pick:")
                 display_games([game], console)
             return 0
         if command == "add":

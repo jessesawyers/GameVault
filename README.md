@@ -1,8 +1,8 @@
 # GameVault
 
-GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, manage your backlog, record playtime and ratings, and search or filter your library.
+GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, record playtime and ratings, and search or filter your library.
 
-Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. You can view library statistics and get a random backlog recommendation. An interactive menu is still planned.
+Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Use the interactive menu or direct commands to manage games, view statistics, and get a random game recommendation.
 
 ## Installation
 
@@ -17,13 +17,23 @@ uv sync --locked
 
 ## Usage
 
-From the project folder, view available commands:
+From the project folder, open the interactive menu:
+
+```text
+uv run gamevault
+```
+
+Choose a numbered option to view, add, edit, remove, search/filter, see statistics, or get a recommendation. Choose `0` to exit. Filtering and recommendations offer numbered platform and broad genre-category choices; press Enter for all. Only categories matching your current platform and search appear. Choose Genre contains... to type a custom keyword. Interactive library results always appear alphabetically by title (A-Z), with no sorting prompts. Status is hidden from output and filters. Changes save after each successful action, and removal asks for confirmation.
+
+When adding, blank optional fields use defaults. When editing, blank fields keep their current values. Enter `?` for unrecorded hours or `-` to clear a rating or note. Invalid input shows an error and returns to the menu. Ctrl+C closes the menu without saving unfinished input; earlier saves are kept.
+
+To view direct commands:
 
 ```text
 uv run gamevault --help
 ```
 
-Run `uv run gamevault <command> --help` for command-specific options. Running GameVault without a command shows help. You can also use `uv run python -m gamevault`.
+Run `uv run gamevault <command> --help` for command-specific options. `uv run gamevault menu` also opens the menu. You can use `uv run python -m gamevault` as an alternative entry point.
 
 Add a game:
 
@@ -31,25 +41,27 @@ Add a game:
 uv run gamevault add --title "Hades" --platform "PC" --genre "Roguelike"
 ```
 
-For an empty library, this prints `Added game 1: Hades.` New games default to backlog status, zero hours, and no rating.
+For an empty library, this prints `Added game 1: Hades.` New games default to zero hours, and no rating.
 
 View your library or find specific games:
 
 ```text
 uv run gamevault list
-uv run gamevault list --status backlog --platform "PC" --sort title
+uv run gamevault list --platform "PC" --sort title
 uv run gamevault list --search "hades"
+uv run gamevault list --category rpg
+uv run gamevault list --genre-contains "co-op"
 ```
 
-Results appear in a table with game IDs, titles, platforms, genres, statuses, hours, ratings, dates added, and notes. An empty result prints `No games found.` Title searches ignore case; platform and genre filters match complete values and ignore case. Add `--descending` to reverse the sort.
+Results appear in a table with game IDs, titles, platforms, genres, hours, and ratings. Notes and dates added stay saved but are hidden from tables. An empty result prints `No games found.` Title searches ignore case. Platform and the original --genre filter match complete values and ignore case. Use --category for a broad group or --genre-contains for a keyword search. Add `--descending` to reverse the sort.
 
 Update a game using its ID from the table:
 
 ```text
-uv run gamevault edit 1 --status playing --hours 12.5 --rating 9 --notes "Finish the story"
+uv run gamevault edit 1 --hours 12.5 --rating 9 --notes "Finish the story"
 ```
 
-This prints `Updated game 1: Hades.` Hours replace the total rather than adding to it. Status must be `backlog`, `playing`, `completed`, or `dropped`; ratings range from 1 to 10 and allow decimals such as `8.1`. Use `--clear-rating` or `--clear-notes` when editing to remove those values.
+This prints `Updated game 1: Hades.` Hours replace the total rather than adding to it. Ratings range from 1 to 10 and allow decimals such as `8.1`. Use `--clear-rating` or `--clear-notes` when editing to remove those values.
 
 Use `--unknown-hours` instead of `--hours` when adding or editing a game whose playtime is unavailable. It displays as `Not recorded`, separately from zero hours. Unknown hours sort last in either direction.
 
@@ -69,17 +81,19 @@ uv run gamevault --data "my-library.json" list
 
 The containing folder must already exist. Invalid inputs or unreadable library files produce an error; corrupted files are preserved. Keep personal library files out of Git, including any custom filenames you choose.
 
-View statistics or get a backlog recommendation:
+View statistics or get a game recommendation:
 
 ```text
 uv run gamevault stats
 uv run gamevault recommend
-uv run gamevault recommend --platform "Steam" --genre "RPG"
+uv run gamevault recommend --platform "Steam" --category rpg
 ```
 
-Statistics show total games, recorded hours, unrecorded-playtime counts, average rating, completion percentage, and counts by status, platform, and genre. Unknown playtime is excluded from the hours total; unrated games are excluded from the average rating. Completion is completed games divided by all games. Combined platform labels such as `Steam / Xbox` are counted as their own category.
+Statistics show total games, recorded hours, unrecorded-playtime counts, average rating, and counts by platform and the same broad genre categories used for filtering. A game can count toward several categories; unmatched genres appear as Uncategorized. Unknown playtime is excluded from the hours total; unrated games are excluded from the average rating. Combined platform labels such as `Steam / Xbox` are counted as their own category.
 
-Recommendations randomly select a game marked `backlog`, with optional exact platform and genre filters that ignore case. If none qualify, GameVault prints `No matching backlog games found.` Neither command changes your library.
+The recommendation menu offers All platforms, Xbox, Epic, and Steam. A combined entry such as Steam / Xbox is eligible under either launcher. Recommendations randomly select from all games matching your filters. They support the same platform, category, and keyword filters as listing. If none qualify, GameVault prints `No matching games found.` Neither command changes your library. Completion status is not tracked; older files remain readable, and obsolete status fields are removed on the next save.
+
+Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, Strategy, Simulation, Survival, Horror, Sports/Racing, Party, Roguelike, and Co-op. Categories match keywords in the original genre, and games may match several groups. Original genres stay unchanged. Unrecognized genres remain available under All categories or keyword search; single-player support is not inferred.
 
 ## Tests
 

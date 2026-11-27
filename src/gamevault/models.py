@@ -5,9 +5,6 @@ from datetime import date
 from math import isfinite
 
 
-STATUSES = ("backlog", "playing", "completed", "dropped")
-
-
 def required_text(value: str, name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be nonempty text.")
@@ -20,7 +17,6 @@ class Game:
     title: str
     platform: str
     genre: str
-    status: str = "backlog"
     hours_played: float | None = 0.0
     rating: float | None = None
     date_added: str = field(default_factory=lambda: date.today().isoformat())
@@ -33,9 +29,6 @@ class Game:
         self.title = required_text(self.title, "Title")
         self.platform = required_text(self.platform, "Platform")
         self.genre = required_text(self.genre, "Genre")
-
-        if not isinstance(self.status, str) or self.status not in STATUSES:
-            raise ValueError(f"Status must be one of: {', '.join(STATUSES)}.")
 
         if self.hours_played is not None:
             if type(self.hours_played) not in (int, float):

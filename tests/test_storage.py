@@ -8,6 +8,24 @@ from gamevault.models import Game, LibraryData
 from gamevault.storage import StorageError, load_library, save_library
 
 
+@pytest.mark.parametrize("legacy_status", ["backlog", "playing", "completed", "dropped"])
+def test_legacy_completion_status_is_ignored_and_removed_on_next_save(tmp_path, legacy_status):
+    path = tmp_path / "library.json"
+    library = sample_library()
+    original = asdict(library)
+    legacy = asdict(library)
+    legacy["games"][0]["status"] = legacy_status
+    path.write_text(json.dumps(legacy), encoding="utf-8")
+    previous_bytes = path.read_bytes()
+
+    loaded = load_library(path)
+    assert loaded == library
+    assert not hasattr(loaded.games[0], "status")
+    assert path.read_bytes() == previous_bytes
+    save_library(loaded, path)
+    assert json.loads(path.read_text(encoding="utf-8")) == original
+
+
 def sample_library():
     return LibraryData(
         next_id=8,

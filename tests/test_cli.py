@@ -20,22 +20,21 @@ def test_add_edit_list_remove_flow(tmp_path, capsys, monkeypatch):
     assert "Added game 1: Hades." in capsys.readouterr().out
 
     assert main(prefix + ["edit", "1", "--hours", "12.5", "--rating", "9",
-                          "--status", "playing", "--notes", "Continue later"]) == 0
+                          "--notes", "Continue later"]) == 0
     assert "Updated game 1" in capsys.readouterr().out
     game = load_library(path).games[0]
     assert game.hours_played == 12.5
     assert game.rating == 9
     assert game.notes == "Continue later"
-    assert game.status == "playing"
     assert game.title == "Hades"
 
     assert main(prefix + ["list", "--search", "had", "--platform", "pc",
-                          "--status", "playing", "--sort", "hours_played", "--descending"]) == 0
+                          "--sort", "hours_played", "--descending"]) == 0
     output = capsys.readouterr().out
     assert "GameVault Library" in output
     assert "Hades" in output
     assert "12.5" in output
-    assert "Continue later" in output
+    assert "Continue later" not in output
 
     assert main(prefix + ["edit", "1", "--clear-rating", "--clear-notes"]) == 0
     game = load_library(path).games[0]
@@ -102,9 +101,15 @@ def test_invalid_syntax_exits_with_usage_error(arguments, capsys):
     assert "usage:" in capsys.readouterr().err
 
 
-def test_no_command_shows_help(capsys):
+def test_no_command_opens_menu(tmp_path, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("rich.console.Console.input", lambda self, prompt: "0")
     assert main([]) == 0
-    assert "usage:" in capsys.readouterr().out
+    output = capsys.readouterr()
+    assert "1. View library" in output.out
+    assert "Goodbye!" in output.out
+    assert output.err == ""
+    assert not (tmp_path / "library.json").exists()
 
 
 def test_game_text_is_displayed_literally(tmp_path, capsys, monkeypatch):
@@ -158,7 +163,7 @@ def test_stats_and_recommend_are_read_only(tmp_path, capsys, monkeypatch):
     assert main(prefix + ["recommend", "--platform", "PC", "--genre", "Roguelike"]) == 0
     assert "Hades" in capsys.readouterr().out
     assert main(prefix + ["recommend", "--platform", "Xbox"]) == 0
-    assert "No matching backlog games found." in capsys.readouterr().out
+    assert "No matching games found." in capsys.readouterr().out
     assert path.read_bytes() == original
 
 

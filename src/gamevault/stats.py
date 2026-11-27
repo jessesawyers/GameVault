@@ -4,13 +4,13 @@ from collections import Counter
 from dataclasses import dataclass
 from statistics import mean
 
-from gamevault.models import LibraryData, STATUSES
+from gamevault.models import LibraryData
+from gamevault.genres import genre_categories
 
 
 @dataclass
 class LibraryStats:
     total_games: int
-    status_counts: dict[str, int]
     platform_counts: dict[str, int]
     genre_counts: dict[str, int]
     total_hours: float
@@ -18,7 +18,6 @@ class LibraryStats:
     unknown_playtimes: int
     average_rating: float | None
     rated_games: int
-    completion_percent: float
 
 
 def count_labels(labels: list[str]) -> dict[str, int]:
@@ -33,19 +32,17 @@ def calculate_stats(library: LibraryData) -> LibraryStats:
     games = library.games
     hours = [game.hours_played for game in games if game.hours_played is not None]
     ratings = [game.rating for game in games if game.rating is not None]
-    status_counts = {status: 0 for status in STATUSES}
+    genre_counts = Counter()
     for game in games:
-        status_counts[game.status] += 1
+        genre_counts.update(genre_categories(game.genre) or ["Uncategorized"])
 
     return LibraryStats(
         total_games=len(games),
-        status_counts=status_counts,
         platform_counts=count_labels([game.platform for game in games]),
-        genre_counts=count_labels([game.genre for game in games]),
+        genre_counts=dict(sorted(genre_counts.items(), key=lambda item: item[0].casefold())),
         total_hours=sum(hours),
         recorded_playtimes=len(hours),
         unknown_playtimes=len(games) - len(hours),
         average_rating=mean(ratings) if ratings else None,
         rated_games=len(ratings),
-        completion_percent=100 * status_counts["completed"] / len(games) if games else 0,
     )

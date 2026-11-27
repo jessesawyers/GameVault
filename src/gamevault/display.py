@@ -14,15 +14,14 @@ def display_games(games: list[Game], console: Console) -> None:
         return
 
     table = Table(title="GameVault Library")
-    for column in ("ID", "Title", "Platform", "Genre", "Status", "Hours", "Rating", "Added", "Notes"):
+    for column in ("ID", "Title", "Platform", "Genre", "Hours", "Rating"):
         table.add_column(column)
 
     for game in games:
         values = (
-            str(game.id), game.title, game.platform, game.genre, game.status,
+            str(game.id), game.title, game.platform, game.genre,
             f"{game.hours_played:g}" if game.hours_played is not None else "Not recorded",
             str(game.rating) if game.rating is not None else "-",
-            game.date_added, game.notes or "-",
         )
         table.add_row(*(Text(value) for value in values))
     console.print(table)
@@ -40,15 +39,13 @@ def display_stats(stats: LibraryStats, console: Console) -> None:
         ("Games with unrecorded playtime", str(stats.unknown_playtimes)),
         ("Average rating (rated games only)", average),
         ("Rated games", str(stats.rated_games)),
-        ("Completion (all games)", f"{stats.completion_percent:.1f}%"),
     ]
-    values.extend((f"Status: {status}", str(count)) for status, count in stats.status_counts.items())
     for label, value in values:
         table.add_row(label, value)
     console.print(table)
 
     for title, counts in (("Games by Platform", stats.platform_counts),
-                          ("Games by Genre", stats.genre_counts)):
+                          ("Games by Genre Category", stats.genre_counts)):
         breakdown = Table(title=title)
         breakdown.add_column("Category")
         breakdown.add_column("Games", justify="right")
@@ -56,3 +53,5 @@ def display_stats(stats: LibraryStats, console: Console) -> None:
             breakdown.add_row(Text(label), str(count))
         if counts:
             console.print(breakdown)
+    if stats.genre_counts:
+        console.print("Games can appear in multiple genre categories; category counts may exceed total games.")
