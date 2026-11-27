@@ -1,2 +1,4 @@
-def main() -> None:
-    print("Hello from gamevault!")
+def main() -> int:
+    from gamevault.cli import main as cli_main
+
+    return cli_main()

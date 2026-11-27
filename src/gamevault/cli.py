@@ -1,0 +1,87 @@
+"""Parse direct commands and connect library operations to storage."""
+
+import argparse
+from pathlib import Path
+
+from rich.console import Console
+
+from gamevault.display import display_games
+from gamevault.library import SORT_FIELDS, add_game, edit_game, find_games, remove_game
+from gamevault.models import STATUSES
+from gamevault.storage import DEFAULT_PATH, StorageError, load_library, save_library
+
+
+def add_game_arguments(parser: argparse.ArgumentParser, editing: bool = False) -> None:
+    parser.add_argument("--title", required=not editing)
+    parser.add_argument("--platform", required=not editing)
+    parser.add_argument("--genre", required=not editing)
+    parser.add_argument("--status", choices=STATUSES)
+    parser.add_argument("--hours", dest="hours_played", type=float, help="Total hours played")
+    ratings = parser.add_mutually_exclusive_group()
+    ratings.add_argument("--rating", type=int, help="Personal rating from 1 to 10")
+    notes = parser.add_mutually_exclusive_group()
+    notes.add_argument("--notes")
+    if editing:
+        ratings.add_argument("--clear-rating", dest="rating", action="store_const", const=None)
+        notes.add_argument("--clear-notes", dest="notes", action="store_const", const=None)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Manage your personal video game library.")
+    parser.add_argument("--data", type=Path, default=DEFAULT_PATH,
+                        help="Library JSON path (default: library.json); put before the command")
+    commands = parser.add_subparsers(dest="command")
+
+    add_parser = commands.add_parser("add", help="Add a game", argument_default=argparse.SUPPRESS)
+    add_game_arguments(add_parser)
+
+    edit_parser = commands.add_parser("edit", help="Edit a game", argument_default=argparse.SUPPRESS)
+    edit_parser.add_argument("id", type=int)
+    add_game_arguments(edit_parser, editing=True)
+
+    remove_parser = commands.add_parser("remove", help="Remove a game by ID")
+    remove_parser.add_argument("id", type=int)
+
+    list_parser = commands.add_parser("list", help="Search, filter, and sort your library")
+    list_parser.add_argument("--search", help="Search for part of a title")
+    list_parser.add_argument("--platform")
+    list_parser.add_argument("--genre")
+    list_parser.add_argument("--status", choices=STATUSES)
+    list_parser.add_argument("--sort", dest="sort_by", choices=sorted(SORT_FIELDS), default="title")
+    list_parser.add_argument("--descending", action="store_true")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:
+        parser.print_help()
+        return 0
+
+    console = Console()
+    errors = Console(stderr=True)
+    options = vars(args).copy()
+    path = options.pop("data")
+    command = options.pop("command")
+    try:
+        library = load_library(path)
+        if command == "list":
+            display_games(find_games(library, **options), console)
+            return 0
+        if command == "add":
+            game = add_game(library, **options)
+            action = "Added"
+        elif command == "edit":
+            game_id = options.pop("id")
+            game = edit_game(library, game_id, **options)
+            action = "Updated"
+        else:
+            game = remove_game(library, options["id"])
+            action = "Removed"
+        save_library(library, path)
+        console.print(f'{action} game {game.id}: {game.title}.', markup=False, highlight=False)
+        return 0
+    except (ValueError, StorageError) as error:
+        errors.print(f"Error: {error}", style="red", markup=False, highlight=False)
+        return 1

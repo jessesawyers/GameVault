@@ -1,9 +1,9 @@
 # GameVault contributor instructions
 
 ## Purpose and current stage
-GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Models, validation, JSON storage, and core library operations are implemented and tested; interfaces, statistics, and recommendations are still planned.
+GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. Models, validation, JSON storage, library operations, direct CLI commands, and Rich tables are implemented and tested. Statistics, recommendations, the interactive menu, and Steam import are still planned.
 
-Phase 3 (core library management) is implemented. Stop for review before Phase 4 (CLI and Rich output). Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
+Phase 4 (CLI and Rich output) is implemented. Stop for review before Phase 5 (statistics and recommendations). Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
 
 ## Approved features
 1. Add, edit, and remove games.
@@ -16,6 +16,14 @@ Phase 3 (core library management) is implemented. Stop for review before Phase 4
 8. Show library statistics.
 9. Provide an interactive terminal menu.
 10. Provide direct CLI commands.
+11. Optionally import Steam playtime from local files, while keeping manual entry for every platform.
+
+## Planned Steam import
+Implement this as a separate section after the core interfaces, statistics, and recommendations, before final verification. Read a user-selected local Steam file without changing launcher files. First verify the available VDF data and game-ID matching using sample files; do not assume complete or current playtime is available for every game. Keep parsing separate from library operations, with a proposed `steam_import.py` module.
+
+Preview matches and playtime changes before applying them. Convert verified source units to hours, update totals rather than adding them repeatedly, and leave unmatched or invalid entries unchanged with a clear explanation. Require an explicit mapping when a Steam game cannot be matched confidently. Use synthetic fixtures in tests, including malformed files, missing playtime, unmatched IDs, unit conversion, and repeat imports. Do not read real launcher/account files during automated tests. Any new dependency still needs approval.
+
+Manual playtime entry remains supported for Steam, Epic, Xbox, and other platforms. Epic and Xbox parsing are future ideas, not part of the current implementation scope. This import is user-triggered; background playtime monitoring and external APIs remain outside scope.
 
 ## Stack and setup
 Use Python 3.12, uv, Rich, pytest, and the standard library: argparse, dataclasses, pathlib, and json. Do not add dependencies without justification and user approval. Keep uv.lock in version control.
@@ -28,14 +36,16 @@ uv run pytest --version
 uv run gamevault
 uv run pytest
 ```
-Currently `gamevault` only prints the generated greeting. Tests live in `tests/test_models.py`, `tests/test_storage.py`, and `tests/test_library.py`. Once the CLI is implemented, `uv run gamevault --help` must show usage. Add `__main__.py` before documenting `uv run python -m gamevault` as working.
+Use `uv run gamevault --help` or `uv run python -m gamevault --help`. No command shows help until the interactive menu is implemented. Supported commands: add, edit, remove, and list. Tests cover models, storage, library operations, and the CLI in `tests/`.
+
+CLI options: `--data PATH` goes before the command and defaults to `library.json` in the current directory. Add requires `--title`, `--platform`, and `--genre`. Add/edit support `--status`, `--hours` (total hours, not an increment), `--rating`, and `--notes`. Edit takes an ID and supports `--clear-rating` and `--clear-notes`; remove takes an ID and deletes immediately. List supports search, platform/genre/status filters, `--sort`, and `--descending`. Parsing errors exit 2; data/storage errors print to stderr and exit 1; success exits 0. Only successful mutation commands save; listing and help never create a library file.
 
 ## Architecture
 Use the existing `src/gamevault/` package. Proposed responsibilities:
 
 | File | Responsibility |
 | --- | --- |
-| `__init__.py` | Package initialization; currently contains the scaffold `main` |
+| `__init__.py` | Console entry point wrapper calling cli.main |
 | `__main__.py` | Module entry point |
 | `cli.py` | argparse parsing and direct command dispatch |
 | `menu.py` | Interactive prompts and menu dispatch |
@@ -45,9 +55,9 @@ Use the existing `src/gamevault/` package. Proposed responsibilities:
 | `stats.py` | Statistics calculations |
 | `display.py` | Rich terminal presentation |
 | `tests/` | Meaningful pytest tests, organized by behavior |
-| `.github/workflows/` | Automated test workflow, added in Phase 7 |
+| `.github/workflows/` | Automated test workflow, added in Phase 8 |
 
-Keep business logic independent of prompts and Rich output. Both interfaces must call the same underlying functionality. The current console script points to `gamevault:main`; update it deliberately when implementing the entry point.
+Keep business logic independent of prompts and Rich output. Both interfaces must call the same underlying functionality. The console script remains `gamevault:main`, a wrapper for cli.main. The module entry point exits with the same return code. Rich output must render user text literally, without interpreting it as markup. Keep command success messages after saving succeeds.
 
 `models.py` provides `Game` and `LibraryData` (default: next_id=1, empty games list). Storage exposes `load_library(path)` and `save_library(library, path)`, defaulting to `library.json`, and raises `StorageError` on invalid data or file errors. Stored games require all fields. Missing files return an empty library without creating a file. Saving revalidates mutable games and checks existing data before replacing it. A preexisting `.tmp` file causes an error and is preserved.
 
@@ -68,18 +78,19 @@ Do not introduce databases, external APIs, authentication, cloud services, game 
 ## Tests and verification
 Target about 20 meaningful tests; the course minimum is five tests covering core logic. Cover CRUD, duplicates, validation boundaries, stable IDs after deletion, JSON round trips, missing/corrupt files, failed saves, empty results, statistics, and recommendations. Use pytest `tmp_path` for storage tests. Make random behavior testable without fragile probabilistic assertions.
 
-Run the relevant tests during a phase and the complete suite before reporting completion. Report actual commands, outcomes, and limitations; never invent results. Do not treat a no-tests result as a passing suite. In Phase 7 configure GitHub Actions to install locked dependencies and run all tests on every push to `main`.
+Run the relevant tests during a phase and the complete suite before reporting completion. Report actual commands, outcomes, and limitations; never invent results. Do not treat a no-tests result as a passing suite. In Phase 8 configure GitHub Actions to install locked dependencies and run all tests on every push to `main`.
 
 ## Incremental roadmap
 1. Initialization and documentation.
 2. Data models and JSON storage (implemented).
-3. Core library management (implemented; awaiting review).
-4. Direct CLI commands and Rich output.
+3. Core library management (implemented).
+4. Direct CLI commands and Rich output (implemented; awaiting review).
 5. Statistics and recommendations.
 6. Interactive terminal menu.
-7. Documentation, CI, and final verification.
+7. Optional local Steam playtime import.
+8. Documentation, CI, and final verification.
 
-During Phase 7, keep README.md concise and focused on the application's purpose, installation, and usage. Replace the scaffold greeting and proposed commands with verified working examples and actual expected output. Include at least two or three realistic examples showing different features or flags, and add links for installing Git and uv. Do not add architecture details, the development roadmap, or a course checklist to the README; keep contributor guidance here.
+During Phase 8, keep README.md concise and focused on the application's purpose, installation, and usage. Replace the scaffold greeting and proposed commands with verified working examples and actual expected output. Include at least two or three realistic examples showing different features or flags, and add links for installing Git and uv. Do not add architecture details, the development roadmap, or a course checklist to the README; keep contributor guidance here.
 
 Complete only the authorized phase, explain the code and verification, and wait for review before moving on. Use meaningful commits when authorized, with clear messages such as `feat: add JSON storage` or `test: cover duplicate games`.
 

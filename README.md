@@ -1,16 +1,12 @@
 # GameVault
 
-GameVault is an offline terminal application for organizing your video game collection across platforms. It is designed to help you manage your backlog, track what you are playing, and choose what to play next.
+GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, manage your backlog, record playtime and ratings, and search or filter your library.
 
-You will be able to add, edit, and remove games; search and filter your library; record hours played and ratings; and mark games as backlog, playing, completed, or dropped. GameVault will also display library statistics and recommend a random game from your backlog.
-
-Your library will be saved locally in a JSON file, so no account or internet connection is needed to use the application. You will interact with it through a terminal menu or direct commands. Playtime and ratings are entered manually.
-
-**Development status:** Game models, JSON storage, and core library operations (add, edit, remove, search, filter, and sort) are implemented and tested. The terminal interface is next; the example commands below describe the planned interface.
+Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually; an optional local Steam import is planned. Statistics, recommendations, and an interactive menu are also planned. Epic and Xbox imports may be explored later.
 
 ## Installation
 
-Install Git and uv, then run:
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
 ```text
 git clone https://github.com/jessesawyers/GameVault.git
@@ -19,40 +15,60 @@ uv python install 3.12
 uv sync --locked
 ```
 
-## Running GameVault
+## Usage
 
-From the project folder, run:
-
-```text
-uv run gamevault
-```
-
-Currently, this prints:
+From the project folder, view available commands:
 
 ```text
-Hello from gamevault!
+uv run gamevault --help
 ```
 
-An interactive menu will be added during development.
+Run `uv run gamevault <command> --help` for command-specific options. Running GameVault without a command shows help. You can also use `uv run python -m gamevault`.
 
-## Planned command examples
-
-These commands are not available yet; they will be confirmed when the command interface is built.
-
-Add a game to your backlog:
+Add a game:
 
 ```text
 uv run gamevault add --title "Hades" --platform "PC" --genre "Roguelike"
 ```
 
-View your PC backlog, sorted by title:
+For an empty library, this prints `Added game 1: Hades.` New games default to backlog status, zero hours, and no rating.
+
+View your library or find specific games:
 
 ```text
+uv run gamevault list
 uv run gamevault list --status backlog --platform "PC" --sort title
+uv run gamevault list --search "hades"
 ```
 
-Get a random recommendation from your PC backlog:
+Results appear in a table with game IDs, titles, platforms, genres, statuses, hours, ratings, dates added, and notes. An empty result prints `No games found.` Title searches ignore case; platform and genre filters match complete values and ignore case. Add `--descending` to reverse the sort.
+
+Update a game using its ID from the table:
 
 ```text
-uv run gamevault recommend --platform "PC"
+uv run gamevault edit 1 --status playing --hours 12.5 --rating 9 --notes "Finish the story"
+```
+
+This prints `Updated game 1: Hades.` Hours replace the total rather than adding to it. Status must be `backlog`, `playing`, `completed`, or `dropped`; ratings are integers from 1 to 10. Use `--clear-rating` or `--clear-notes` when editing to remove those values.
+
+Remove a game:
+
+```text
+uv run gamevault remove 1
+```
+
+This prints `Removed game 1: Hades.` Removal is immediate. Deleted IDs are not reused, and duplicate title/platform combinations are rejected.
+
+To use another library file, put `--data` before the command:
+
+```text
+uv run gamevault --data "my-library.json" list
+```
+
+The containing folder must already exist. Invalid inputs or unreadable library files produce an error; corrupted files are preserved. Keep personal library files out of Git, including any custom filenames you choose.
+
+## Tests
+
+```text
+uv run pytest
 ```
