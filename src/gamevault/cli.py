@@ -64,6 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
                                   choices=[name.casefold() for name in GENRE_RULES])
     recommend_parser.add_argument("--genre-contains", help="Find a keyword in the original genre")
     commands.add_parser("menu", help="Open the interactive menu")
+    commands.add_parser("gui", help="Open the desktop window")
     return parser
 
 
@@ -76,6 +77,12 @@ def main(argv: list[str] | None = None) -> int:
     path = options.pop("data")
     command = options.pop("command")
     try:
+        if command == "gui":
+            try:
+                from gamevault.gui import run_gui
+            except ImportError as error:
+                raise ValueError("The desktop window requires Python with tkinter installed.") from error
+            return run_gui(path)
         if command is None or command == "menu":
             return run_menu(path)
         library = load_library(path)

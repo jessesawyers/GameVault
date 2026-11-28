@@ -1,8 +1,8 @@
 # GameVault
 
-GameVault is an offline terminal application for organizing your video game collection across platforms. Add games, record playtime and ratings, and search or filter your library.
+GameVault is an offline game-library application for organizing your video game collection across platforms. Add games, record playtime and ratings, and search or filter your library.
 
-Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Use the interactive menu or direct commands to manage games, view statistics, and get a random game recommendation.
+Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Use the desktop window, interactive terminal menu, or direct commands to manage games, view statistics, and get a random game recommendation.
 
 ## Installation
 
@@ -15,7 +15,21 @@ uv python install 3.12
 uv sync --locked
 ```
 
-## Usage
+## Desktop window
+
+From the project folder, open the desktop interface:
+
+```text
+uv run gamevault gui
+```
+
+The desktop uses a dark monochrome theme. Search titles as you type, choose platform and genre-category dropdowns, or enter a genre keyword. Platform choices are All platforms, Xbox, Epic, and Steam; combined-launcher games match each launcher. Results default to Title A–Z. The Sort by dropdown also offers Platform Z–A, Rating highest first, and Hours played highest first. Missing ratings and unrecorded playtime stay last. Clear filters restores Title A–Z. Click **Add game**, or select a row and click **Edit selected** (double-click also works). Check **Playtime not recorded** for unknown hours; leave the rating blank if unrated. Saves happen after validation, and removing a game asks for confirmation.
+
+The **Statistics** tab shows platform and genre-category counts. **Recommend a game** opens a separate picker with All platforms, Xbox, Epic, and Steam, including combined-launcher games under each matching launcher. Close a form or click Cancel to discard unfinished input.
+
+The desktop window uses the same library file as the terminal. It requires Python with Tk support, which is available in this project's Windows environment. To open another file, use `uv run gamevault --data "path/to/library.json" gui`. Existing notes and dates are preserved but stay out of the table and forms.
+
+## Terminal usage
 
 From the project folder, open the interactive menu:
 
@@ -23,7 +37,7 @@ From the project folder, open the interactive menu:
 uv run gamevault
 ```
 
-Choose a numbered option to view, add, edit, remove, search/filter, see statistics, or get a recommendation. Choose `0` to exit. Filtering and recommendations offer numbered platform and broad genre-category choices; press Enter for all. Only categories matching your current platform and search appear. Choose Genre contains... to type a custom keyword. Interactive library results always appear alphabetically by title (A-Z), with no sorting prompts. Status is hidden from output and filters. Changes save after each successful action, and removal asks for confirmation.
+Choose a numbered option to view, add, edit, remove, search/filter, see statistics, or get a recommendation. Choose `0` to exit. Filtering and recommendations offer numbered platform and broad genre-category choices; press Enter for all. Only categories matching your current platform and search appear. Choose Genre contains... to type a custom keyword. Interactive library results always appear alphabetically by title (A-Z), with no sorting prompts. Changes save after each successful action, and removal asks for confirmation.
 
 When adding, blank optional fields use defaults. When editing, blank fields keep their current values. Enter `?` for unrecorded hours or `-` to clear a rating or note. Invalid input shows an error and returns to the menu. Ctrl+C closes the menu without saving unfinished input; earlier saves are kept.
 
