@@ -51,7 +51,11 @@ uv run gamevault --help
 
 Run `uv run gamevault <command> --help` for command-specific options. `uv run gamevault menu` also opens the menu. You can use `uv run python -m gamevault` as an alternative entry point.
 
-Add a game:
+## Examples
+
+These examples assume an empty library. If you already have games, use `list` to find the correct ID before editing or removing an entry.
+
+### 1. Add a game
 
 ```text
 uv run gamevault add --title "Hades" --platform "PC" --genre "Roguelike"
@@ -59,7 +63,7 @@ uv run gamevault add --title "Hades" --platform "PC" --genre "Roguelike"
 
 For an empty library, this prints `Added game 1: Hades.` New games default to zero hours and no rating.
 
-View your library or find specific games:
+### 2. Search and filter your library
 
 ```text
 uv run gamevault list
@@ -71,7 +75,11 @@ uv run gamevault list --genre-contains "co-op"
 
 Results appear in a table with game IDs, titles, platforms, genres, hours, and ratings. Notes and dates added stay saved but are hidden from tables. An empty result prints `No games found.` Title searches ignore case. CLI platform and `--genre` filters match complete values and ignore case. Use `--category` for a broad group or `--genre-contains` for a keyword search. Add `--descending` to reverse the sort.
 
-Update a game using its ID from the table:
+With the example game above, `list --search "hades"` shows Hades on PC with genre Roguelike, zero hours, and no rating.
+
+### 3. Update playtime and a rating
+
+Use the game's ID from the table:
 
 ```text
 uv run gamevault edit 1 --hours 12.5 --rating 9 --notes "Finish the story"
@@ -81,7 +89,7 @@ This prints `Updated game 1: Hades.` Hours replace the total rather than adding 
 
 Use `--unknown-hours` instead of `--hours` when adding or editing a game whose playtime is unavailable. It displays as `Not recorded`, separately from zero hours. Unknown hours sort last in either direction.
 
-Remove a game:
+### 4. Remove a game
 
 ```text
 uv run gamevault remove 1
@@ -89,7 +97,9 @@ uv run gamevault remove 1
 
 This prints `Removed game 1: Hades.` Removal is immediate. Deleted IDs are not reused, and duplicate title/platform combinations are rejected.
 
-To use another library file, put `--data` before the command:
+### 5. Use a separate library file
+
+Put `--data` before the command:
 
 ```text
 uv run gamevault --data "my-library.json" list
@@ -97,13 +107,15 @@ uv run gamevault --data "my-library.json" list
 
 The containing folder must already exist. Invalid inputs or unreadable library files produce an error; corrupted files are preserved. Keep personal library files out of Git, including any custom filenames you choose.
 
-View statistics or get a game recommendation:
+### 6. View statistics and get a recommendation
 
 ```text
 uv run gamevault stats
 uv run gamevault recommend
-uv run gamevault recommend --platform "Steam" --category rpg
+uv run gamevault recommend --platform "PC" --category roguelike
 ```
+
+If you kept the Hades entry from the earlier examples and updated it to 12.5 hours and a rating of 9, a library containing only that game shows one game, 12.50 total recorded hours, and an average rating of 9.00/10. The recommendation command selects Hades because it is the only matching game. If you removed it, the statistics show an empty library and the recommendation prints `No matching games found.`
 
 Statistics show total games, recorded hours, unrecorded-playtime counts, average rating, and counts by platform and the same broad genre categories used for filtering. A game can count toward several categories; unmatched genres appear as Uncategorized. Unknown playtime is excluded from the hours total; unrated games are excluded from the average rating. Combined platform labels such as `Steam / Xbox` are counted as their own category.
 
