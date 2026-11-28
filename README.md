@@ -114,3 +114,5 @@ Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, S
 ```text
 uv run pytest
 ```
+
+GitHub Actions runs the tests on Windows with Python 3.12 for every push to `main` and pull request targeting `main`. It installs dependencies from `uv.lock` and checks desktop support before testing. Results appear in the repository's **Actions** tab under **Tests**; a run can also be started manually there.

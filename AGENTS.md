@@ -3,7 +3,7 @@
 ## Purpose and current stage
 GameVault is an offline Python CLI for managing a personal video game library across platforms. This is a solo IS 4010 final project. The approved features are implemented, including the interactive menu. The desktop GUI is also implemented. Final documentation, CI, and verification remain.
 
-The interactive menu and user-authorized desktop GUI are implemented. Stop for review before final documentation, CI, and verification. Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
+The application and user-authorized desktop GUI are implemented. Final verification is in progress: the CI workflow is prepared locally and its first hosted run is pending. Final documentation cleanup remains. Do not commit or push without explicit authorization. Preserve existing user work and explain changes and verification in chat.
 
 ## Approved features
 1. Add, edit, and remove games.
@@ -91,7 +91,7 @@ Do not introduce databases, external APIs, authentication, cloud services, game 
 ## Tests and verification
 Target about 20 meaningful tests; the course minimum is five tests covering core logic. Cover CRUD, duplicates, validation boundaries, stable IDs after deletion, JSON round trips, missing/corrupt files, failed saves, empty results, statistics, and recommendations. Use pytest `tmp_path` for storage tests. Make random behavior testable without fragile probabilistic assertions.
 
-Run the relevant tests during a phase and the complete suite before reporting completion. Report actual commands, outcomes, and limitations; never invent results. Do not treat a no-tests result as a passing suite. In Phase 7 configure GitHub Actions to install locked dependencies and run all tests on every push to `main`.
+Run the relevant tests during a phase and the complete suite before reporting completion. Report actual commands, outcomes, and limitations; never invent results. Do not treat a no-tests result as a passing suite. `.github/workflows/tests.yml` runs on pushes to main, pull requests targeting main, and manual dispatch. It uses windows-latest, uv 0.12.5, Python 3.12, `uv sync --locked --dev`, a Tk startup check, and `uv run --locked pytest -ra`. Keep the Windows desktop check so missing Tk support fails visibly instead of silently skipping all widget tests. A GitHub run is not verified until the workflow is pushed and completes successfully.
 
 ## Incremental roadmap
 1. Initialization and documentation.
@@ -99,8 +99,8 @@ Run the relevant tests during a phase and the complete suite before reporting co
 3. Core library management (implemented).
 4. Direct CLI commands and Rich output (implemented).
 5. Statistics and recommendations (implemented).
-6. Interactive terminal menu and desktop UI (implemented; awaiting review).
-7. Documentation, CI, and final verification.
+6. Interactive terminal menu and desktop UI (implemented; user reviewed).
+7. Documentation, CI, and final verification (workflow prepared; hosted run pending).
 
 During Phase 7, keep README.md concise and focused on the application's purpose, installation, and usage. Replace the scaffold greeting and proposed commands with verified working examples and actual expected output. Include at least two or three realistic examples showing different features or flags, and add links for installing Git and uv. Do not add architecture details, the development roadmap, or a course checklist to the README; keep contributor guidance here.
 
