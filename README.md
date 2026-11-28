@@ -27,7 +27,9 @@ The desktop uses a dark monochrome theme. Search titles as you type, choose plat
 
 The **Statistics** tab shows platform and genre-category counts. **Recommend a game** opens a separate picker with All platforms, Xbox, Epic, and Steam, including combined-launcher games under each matching launcher. Close a form or click Cancel to discard unfinished input.
 
-The desktop window uses the same library file as the terminal. It requires Python with Tk support, which is available in this project's Windows environment. To open another file, use `uv run gamevault --data "path/to/library.json" gui`. Existing notes and dates are preserved but stay out of the table and forms.
+The desktop window uses the same library file as the terminal and requires Python with Tk support. Windows and macOS use the same installation and launch commands above. On a Mac, use Terminal from the project folder; Cmd+F focuses search and Cmd+N opens Add game (Ctrl+F/Ctrl+N on Windows). To open another file, use `uv run gamevault --data "path/to/library.json" gui`. Existing notes and dates are preserved but stay out of the table and forms.
+
+To check desktop support, run `uv run python -m tkinter`; a small test window should open. If Tk is unavailable, use a Python 3.12 installation that includes it, such as the [official Python macOS installer](https://www.python.org/downloads/macos/), then select that interpreter with `uv sync --python /full/path/to/python3.12`. The terminal interface works without opening a desktop window.
 
 ## Terminal usage
 
@@ -115,4 +117,4 @@ Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, S
 uv run pytest
 ```
 
-GitHub Actions runs the tests on Windows with Python 3.12 for every push to `main` and pull request targeting `main`. It installs dependencies from `uv.lock` and checks desktop support before testing. Results appear in the repository's **Actions** tab under **Tests**; a run can also be started manually there.
+GitHub Actions is configured to run tests with Python 3.12 on Windows and on both Apple Silicon and Intel macOS runners for every push to `main` and pull request targeting `main`. Each job installs dependencies from `uv.lock` and checks desktop support before testing. Results appear in the repository's **Actions** tab under **Tests**; a run can also be started manually there. macOS compatibility is pending verification until those jobs complete successfully.

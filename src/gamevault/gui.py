@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import font as tkfont, messagebox, ttk
 
 from gamevault.genres import GENRE_RULES, genre_categories
 from gamevault.library import add_game, edit_game, find_games, get_game, platform_matches, recommend_game, remove_game
@@ -80,21 +80,25 @@ class GameVaultApp:
             variable.trace_add("write", self.schedule_refresh)
         root.bind("<Control-f>", lambda event: self.search_entry.focus_set())
         root.bind("<Control-n>", lambda event: self.open_editor())
+        if root.tk.call("tk", "windowingsystem") == "aqua":
+            root.bind("<Command-f>", lambda event: self.search_entry.focus_set())
+            root.bind("<Command-n>", lambda event: self.open_editor())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
     def configure_style(self):
         self.root.configure(background=BACKGROUND)
         style = ttk.Style(self.root)
         style.theme_use("clam")
-        style.configure(".", font=("Segoe UI", 10), background=BACKGROUND,
+        self.font_family = tkfont.nametofont("TkDefaultFont", root=self.root).actual("family")
+        style.configure(".", font=(self.font_family, 10), background=BACKGROUND,
                         foreground=TEXT, bordercolor="#333333", lightcolor=SURFACE, darkcolor=SURFACE)
         style.configure("TFrame", background=BACKGROUND)
         style.configure("TLabel", background=BACKGROUND, foreground=TEXT)
-        style.configure("Title.TLabel", font=("Segoe UI", 28, "bold"))
+        style.configure("Title.TLabel", font=(self.font_family, 28, "bold"))
         style.configure("Muted.TLabel", foreground=MUTED)
         style.configure("Card.TFrame", background=SURFACE)
         style.configure("Card.TLabel", background=SURFACE, foreground=MUTED)
-        style.configure("Value.TLabel", background=SURFACE, foreground=TEXT, font=("Segoe UI", 24, "bold"))
+        style.configure("Value.TLabel", background=SURFACE, foreground=TEXT, font=(self.font_family, 24, "bold"))
         style.configure("TButton", padding=(16, 10), background="#262626", foreground=TEXT, borderwidth=1)
         style.map("TButton", background=[("disabled", "#191919"), ("pressed", "#404040"), ("active", "#353535")],
                   foreground=[("disabled", "#777777"), ("active", "white")])
@@ -113,7 +117,7 @@ class GameVaultApp:
                   indicatorbackground=[("selected", "#555555")])
         style.configure("Treeview", rowheight=38, background=SURFACE, fieldbackground=SURFACE,
                         foreground=TEXT, borderwidth=0)
-        style.configure("Treeview.Heading", font=("Segoe UI", 10, "bold"), padding=(10, 12),
+        style.configure("Treeview.Heading", font=(self.font_family, 10, "bold"), padding=(10, 12),
                         background="#252525", foreground=TEXT, relief="flat")
         style.map("Treeview.Heading", background=[("active", "#303030")])
         style.map("Treeview", background=[("selected", "#444444")], foreground=[("selected", "white")])
@@ -221,7 +225,7 @@ class GameVaultApp:
             split.columnconfigure(column, weight=1)
             frame = ttk.Frame(split, padding=(0, 0, 16, 0))
             frame.grid(row=0, column=column, sticky="nsew")
-            ttk.Label(frame, text=title, font=("Segoe UI", 12, "bold")).pack(anchor="w", pady=(0, 8))
+            ttk.Label(frame, text=title, font=(self.font_family, 12, "bold")).pack(anchor="w", pady=(0, 8))
             tree = ttk.Treeview(frame, columns=("category", "count"), show="headings", height=7)
             tree.heading("category", text="Category")
             tree.heading("count", text="Games")
@@ -358,7 +362,7 @@ class GameEditor:
         frame = ttk.Frame(self.window, padding=24)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Edit your game" if game else "Add to your library",
-                  font=("Segoe UI", 18, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 18))
+                  font=(app.font_family, 18, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 18))
         self.values = {}
         initial = {
             "title": game.title if game else "", "platform": game.platform if game else "Steam",
@@ -422,7 +426,7 @@ class RecommendationDialog:
         self.window.minsize(500, 400)
         frame = ttk.Frame(self.window, padding=24)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="What should you play?", font=("Segoe UI", 19, "bold")).pack(anchor="w", pady=(0, 18))
+        ttk.Label(frame, text="What should you play?", font=(app.font_family, 19, "bold")).pack(anchor="w", pady=(0, 18))
         self.platform = tk.StringVar(value=ALL_PLATFORMS)
         self.category = tk.StringVar(value=ALL_CATEGORIES)
         self.keyword = tk.StringVar()
