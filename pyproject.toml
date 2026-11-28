@@ -1,7 +1,7 @@
 [project]
 name = "gamevault"
 version = "0.1.0"
-description = "Add your description here"
+description = "An offline video game library manager with a CLI and desktop interface."
 readme = "README.md"
 authors = [
     { name = "Jesse Sawyers", email = "sawyers.jesse@gmail.com" }
@@ -13,6 +13,10 @@ dependencies = [
 
 [project.scripts]
 gamevault = "gamevault:main"
+
+[project.urls]
+Repository = "https://github.com/jessesawyers/GameVault"
+Issues = "https://github.com/jessesawyers/GameVault/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]

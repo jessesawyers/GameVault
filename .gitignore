@@ -1,25 +1,38 @@
 # Python-generated files
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
 
 # Local application data
 library.json
 library.json.tmp
+library.json.bak
+library-backup*.json
 
 # Local environment
 .env
+.env.*
+!.env.example
+!.env.template
 
 # Test output
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
 
 # Private import work and library backups
 /work/

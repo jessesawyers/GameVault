@@ -19,10 +19,18 @@ SURFACE = "#1b1b1b"
 TEXT = "#f5f5f5"
 MUTED = "#a3a3a3"
 SORT_CHOICES = {
+    "ID (lowest)": ("id", False),
+    "ID (highest)": ("id", True),
     "Title (A–Z)": ("title", False),
+    "Title (Z–A)": ("title", True),
     "Platform (Z–A)": ("platform", True),
+    "Platform (A–Z)": ("platform", False),
+    "Genre (Z–A)": ("genre", True),
+    "Genre (A–Z)": ("genre", False),
     "Rating (highest)": ("rating", True),
+    "Rating (lowest)": ("rating", False),
     "Hours played (highest)": ("hours_played", True),
+    "Hours played (lowest)": ("hours_played", False),
 }
 
 
@@ -73,6 +81,7 @@ class GameVaultApp:
         self.category = tk.StringVar(value=ALL_CATEGORIES)
         self.keyword = tk.StringVar()
         self.sort_by = tk.StringVar(value="Title (A–Z)")
+        self.last_heading = None
         self.message = tk.StringVar(value="Select a game to edit, or add one to your library.")
         self.build_window()
         self.refresh()
@@ -189,6 +198,7 @@ class GameVaultApp:
         self.sort_box = ttk.Combobox(actions, textvariable=self.sort_by, values=list(SORT_CHOICES),
                                      state="readonly", width=21)
         self.sort_box.pack(side="left")
+        self.sort_box.bind("<<ComboboxSelected>>", self.choose_sort)
         ttk.Button(actions, text="Recommend a game", command=self.open_recommendation).pack(side="right")
         self.remove_button = ttk.Button(actions, text="Remove", command=self.remove_selected, state="disabled")
         self.remove_button.pack(side="right", padx=8)
@@ -204,6 +214,8 @@ class GameVaultApp:
         for name, label, width in zip(columns, ("ID", "Title", "Platform", "Genre", "Hours", "Rating"),
                                        (48, 300, 150, 285, 120, 70)):
             self.table.heading(name, text=label)
+            field = "hours_played" if name == "hours" else name
+            self.table.heading(name, command=lambda selected=field: self.sort_column(selected))
             self.table.column(name, width=width, minwidth=width if name in ("id", "hours", "rating") else 100,
                               stretch=name in ("title", "genre"))
         self.table.grid(row=0, column=0, sticky="nsew")
@@ -266,6 +278,11 @@ class GameVaultApp:
             self.category.set(ALL_CATEGORIES)
         category = None if self.category.get() == ALL_CATEGORIES else self.category.get()
         sort_field, descending = SORT_CHOICES[self.sort_by.get()]
+        for column, label in (("id", "ID"), ("title", "Title"), ("platform", "Platform"), ("genre", "Genre"),
+                              ("hours", "Hours"), ("rating", "Rating")):
+            field = "hours_played" if column == "hours" else column
+            arrow = (" ▼" if descending else " ▲") if field == sort_field else ""
+            self.table.heading(column, text=label + arrow)
         games = find_games(self.library, search=search, category=category,
                            sort_by=sort_field, descending=descending,
                            genre_contains=self.keyword.get().strip() or None)
@@ -291,7 +308,20 @@ class GameVaultApp:
             for label, count in counts.items():
                 tree.insert("", "end", values=(label, count))
 
+    def choose_sort(self, event=None):
+        self.last_heading = None
+        self.refresh()
+
+    def sort_column(self, field: str):
+        current_field, descending = SORT_CHOICES[self.sort_by.get()]
+        descending = not descending if self.last_heading == field and current_field == field else field != "id"
+        label = next(label for label, value in SORT_CHOICES.items() if value == (field, descending))
+        self.sort_by.set(label)
+        self.last_heading = field
+        self.refresh()
+
     def clear_filters(self):
+        self.last_heading = None
         self.search.set("")
         self.platform.set(ALL_PLATFORMS)
         self.category.set(ALL_CATEGORIES)

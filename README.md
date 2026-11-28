@@ -23,7 +23,7 @@ From the project folder, open the desktop interface:
 uv run gamevault gui
 ```
 
-The desktop uses a dark monochrome theme. Search titles as you type, choose platform and genre-category dropdowns, or enter a genre keyword. Platform choices are All platforms, Xbox, Epic, and Steam; combined-launcher games match each launcher. Results default to Title A–Z. The Sort by dropdown also offers Platform Z–A, Rating highest first, and Hours played highest first. Missing ratings and unrecorded playtime stay last. Clear filters restores Title A–Z. Click **Add game**, or select a row and click **Edit selected** (double-click also works). Check **Playtime not recorded** for unknown hours; leave the rating blank if unrated. Saves happen after validation, and removing a game asks for confirmation.
+The desktop uses a dark monochrome theme. Search titles as you type, choose platform and genre-category dropdowns, or enter a genre keyword. Platform choices are All platforms, Xbox, Epic, and Steam; combined-launcher games match each launcher. Results default to Title A–Z. Click Title, Platform, Genre, Hours, or Rating to sort the visible results. The first click on a column sorts descending (Z–A or highest first); another click reverses it. Click ID to restore original entry order (lowest ID first); click it again for highest ID first. An arrow shows the active order, and the Sort by dropdown stays in sync. Missing ratings and unrecorded playtime stay last. Clear filters restores Title A–Z. Click **Add game**, or select a row and click **Edit selected** (double-click also works). Check **Playtime not recorded** for unknown hours; leave the rating blank if unrated. Saves happen after validation, and removing a game asks for confirmation.
 
 The **Statistics** tab shows platform and genre-category counts. **Recommend a game** opens a separate picker with All platforms, Xbox, Epic, and Steam, including combined-launcher games under each matching launcher. Close a form or click Cancel to discard unfinished input.
 
@@ -57,7 +57,7 @@ Add a game:
 uv run gamevault add --title "Hades" --platform "PC" --genre "Roguelike"
 ```
 
-For an empty library, this prints `Added game 1: Hades.` New games default to zero hours, and no rating.
+For an empty library, this prints `Added game 1: Hades.` New games default to zero hours and no rating.
 
 View your library or find specific games:
 
@@ -69,7 +69,7 @@ uv run gamevault list --category rpg
 uv run gamevault list --genre-contains "co-op"
 ```
 
-Results appear in a table with game IDs, titles, platforms, genres, hours, and ratings. Notes and dates added stay saved but are hidden from tables. An empty result prints `No games found.` Title searches ignore case. Platform and the original --genre filter match complete values and ignore case. Use --category for a broad group or --genre-contains for a keyword search. Add `--descending` to reverse the sort.
+Results appear in a table with game IDs, titles, platforms, genres, hours, and ratings. Notes and dates added stay saved but are hidden from tables. An empty result prints `No games found.` Title searches ignore case. CLI platform and `--genre` filters match complete values and ignore case. Use `--category` for a broad group or `--genre-contains` for a keyword search. Add `--descending` to reverse the sort.
 
 Update a game using its ID from the table:
 
@@ -107,7 +107,7 @@ uv run gamevault recommend --platform "Steam" --category rpg
 
 Statistics show total games, recorded hours, unrecorded-playtime counts, average rating, and counts by platform and the same broad genre categories used for filtering. A game can count toward several categories; unmatched genres appear as Uncategorized. Unknown playtime is excluded from the hours total; unrated games are excluded from the average rating. Combined platform labels such as `Steam / Xbox` are counted as their own category.
 
-The recommendation menu offers All platforms, Xbox, Epic, and Steam. A combined entry such as Steam / Xbox is eligible under either launcher. Recommendations randomly select from all games matching your filters. They support the same platform, category, and keyword filters as listing. If none qualify, GameVault prints `No matching games found.` Neither command changes your library. Completion status is not tracked; older files remain readable, and obsolete status fields are removed on the next save.
+The recommendation menu offers All platforms, Xbox, Epic, and Steam. A combined entry such as Steam / Xbox is eligible under either launcher. Recommendations randomly select from all games matching your filters and support platform, category, and keyword filters. Unlike exact-platform CLI listing, recommendation platform matching includes combined-launcher entries. If none qualify, the terminal prints `No matching games found.` Statistics and recommendations do not change your library. Completion status is not tracked; older files remain readable, and obsolete status fields are removed on the next save.
 
 Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, Strategy, Simulation, Survival, Horror, Sports/Racing, Party, Roguelike, and Co-op. Categories match keywords in the original genre, and games may match several groups. Original genres stay unchanged. Unrecognized genres remain available under All categories or keyword search; single-player support is not inferred.
 
@@ -117,4 +117,16 @@ Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, S
 uv run pytest
 ```
 
-GitHub Actions is configured to run tests with Python 3.12 on Windows and on both Apple Silicon and Intel macOS runners for every push to `main` and pull request targeting `main`. Each job installs dependencies from `uv.lock` and checks desktop support before testing. Results appear in the repository's **Actions** tab under **Tests**; a run can also be started manually there. macOS compatibility is pending verification until those jobs complete successfully.
+The current suite contains **205 test cases**, including parameterized inputs. Desktop widget tests require Tk and a graphical display and may be skipped when no display is available; pytest reports any skips.
+
+GitHub Actions is configured to run tests with Python 3.12 on Windows and on both Apple Silicon and Intel macOS runners for every push to `main` and pull request targeting `main`. Each job installs dependencies from `uv.lock` and checks desktop support before testing. See [Actions → Tests](https://github.com/jessesawyers/GameVault/actions/workflows/tests.yml) for current results or to start a manual run. Passing hosted jobs are required to verify compatibility on those platforms.
+
+## Limitations
+
+GameVault uses a local, single-user library; concurrent changes from multiple running instances are not supported. Games and playtime are entered manually, and genre categories are keyword-based. The desktop interface requires Tk and a graphical display. Personal library data is not included in the repository, so a fresh installation starts empty; back up your JSON file separately.
+
+## Future ideas
+
+In the future, I would like GameVault to import games and playtime from launcher files or integrations, reducing the need for manual entry. My goal would be a unified library that updates as games are added to or removed from supported launchers.
+
+I would also like users to compare library statistics and find games they own in common across platforms. These are future ideas; the current application works locally with manually entered data.

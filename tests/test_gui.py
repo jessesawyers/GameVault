@@ -169,3 +169,46 @@ def test_desktop_sorting_combines_with_launcher_filter(app):
     app.sort_by.set("Hours played (highest)")
     app.refresh()
     assert app.table.get_children() == ("3", "2")
+
+
+@pytest.mark.parametrize("field,descending_ids,ascending_ids", [
+    ("title", ("1", "3", "2"), ("2", "3", "1")),
+    ("platform", ("1", "2", "3"), ("3", "2", "1")),
+    ("genre", ("3", "1", "2"), ("2", "1", "3")),
+    ("hours_played", ("3", "2", "1"), ("2", "3", "1")),
+    ("rating", ("2", "1", "3"), ("1", "2", "3")),
+])
+def test_column_click_sorts_descending_then_toggles(app, field, descending_ids, ascending_ids):
+    original = app.path.read_bytes()
+    app.library.games[0].rating = 5
+    column = "hours" if field == "hours_played" else field
+    command = app.table.heading(column, "command")
+    app.root.tk.call(command)
+    assert app.table.get_children() == descending_ids
+    assert app.table.heading(column, "text").endswith("▼")
+    app.root.tk.call(command)
+    assert app.table.get_children() == ascending_ids
+    assert app.table.heading(column, "text").endswith("▲")
+    assert app.path.read_bytes() == original
+
+
+def test_heading_sort_keeps_filters_and_new_column_starts_descending(app):
+    app.platform.set("Steam")
+    app.sort_column("title")
+    assert app.table.get_children() == ("3", "2")
+    app.sort_column("title")
+    app.sort_column("hours_played")
+    assert app.table.get_children() == ("3", "2")
+    assert app.platform.get() == "Steam"
+
+
+def test_id_heading_restores_original_order_then_toggles(app):
+    original = app.path.read_bytes()
+    command = app.table.heading("id", "command")
+    app.root.tk.call(command)
+    assert app.table.get_children() == ("1", "2", "3")
+    assert app.table.heading("id", "text").endswith("▲")
+    app.root.tk.call(command)
+    assert app.table.get_children() == ("3", "2", "1")
+    assert app.table.heading("id", "text").endswith("▼")
+    assert app.path.read_bytes() == original
