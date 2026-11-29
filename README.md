@@ -4,6 +4,8 @@ GameVault is an offline game-library application for organizing your video game 
 
 Your library is saved in `library.json` in the folder where you run GameVault. No account or internet connection is needed after installation. Playtime is entered manually. Use the desktop window, interactive terminal menu, or direct commands to manage games, view statistics, and get a random game recommendation.
 
+==============================
+
 ## Installation
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
@@ -14,6 +16,8 @@ cd GameVault
 uv python install 3.12
 uv sync --locked
 ```
+
+============================================================
 
 ## Desktop window
 
@@ -30,6 +34,8 @@ The **Statistics** tab shows platform and genre-category counts. **Recommend a g
 The desktop window uses the same library file as the terminal and requires Python with Tk support. Windows and macOS use the same installation and launch commands above. On a Mac, use Terminal from the project folder; Cmd+F focuses search and Cmd+N opens Add game (Ctrl+F/Ctrl+N on Windows). To open another file, use `uv run gamevault --data "path/to/library.json" gui`. Existing notes and dates are preserved but stay out of the table and forms.
 
 To check desktop support, run `uv run python -m tkinter`; a small test window should open. If Tk is unavailable, use a Python 3.12 installation that includes it, such as the [official Python macOS installer](https://www.python.org/downloads/macos/), then select that interpreter with `uv sync --python /full/path/to/python3.12`. The terminal interface works without opening a desktop window.
+
+==============================
 
 ## Terminal usage
 
@@ -50,6 +56,8 @@ uv run gamevault --help
 ```
 
 Run `uv run gamevault <command> --help` for command-specific options. `uv run gamevault menu` also opens the menu. You can use `uv run python -m gamevault` as an alternative entry point.
+
+==============================
 
 ## Examples
 
@@ -123,6 +131,8 @@ The recommendation menu offers All platforms, Xbox, Epic, and Steam. A combined 
 
 Broad categories are Action, Adventure, RPG, Shooter, FPS, Platformer, Puzzle, Strategy, Simulation, Survival, Horror, Sports/Racing, Party, Roguelike, and Co-op. Categories match keywords in the original genre, and games may match several groups. Original genres stay unchanged. Unrecognized genres remain available under All categories or keyword search; single-player support is not inferred.
 
+==============================
+
 ## Tests
 
 ```text
@@ -133,9 +143,13 @@ The current suite contains **205 test cases**, including parameterized inputs. D
 
 GitHub Actions is configured to run tests with Python 3.12 on Windows and on both Apple Silicon and Intel macOS runners for every push to `main` and pull request targeting `main`. Each job installs dependencies from `uv.lock` and checks desktop support before testing. See [Actions → Tests](https://github.com/jessesawyers/GameVault/actions/workflows/tests.yml) for current results or to start a manual run. Passing hosted jobs are required to verify compatibility on those platforms.
 
+==============================
+
 ## Limitations
 
 GameVault uses a local, single-user library; concurrent changes from multiple running instances are not supported. Games and playtime are entered manually, and genre categories are keyword-based. The desktop interface requires Tk and a graphical display. Personal library data is not included in the repository, so a fresh installation starts empty; back up your JSON file separately.
+
+==============================
 
 ## Future ideas
 

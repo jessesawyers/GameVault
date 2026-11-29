@@ -1,0 +1,1985 @@
+{
+  "next_id": 200,
+  "games": [
+    {
+      "id": 1,
+      "title": "33 Immortals",
+      "platform": "Steam",
+      "genre": "Co-op action roguelike",
+      "hours_played": 10.8,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 2,
+      "title": "A Gentlemen's Dispute",
+      "platform": "Steam",
+      "genre": "Party brawler",
+      "hours_played": 0.9333333333333333,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 3,
+      "title": "Abiotic Factor",
+      "platform": "Steam",
+      "genre": "Co-op survival / crafting",
+      "hours_played": 0.43333333333333335,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 4,
+      "title": "Aimlabs",
+      "platform": "Steam",
+      "genre": "Aim training",
+      "hours_played": 11.0,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 5,
+      "title": "Among Us",
+      "platform": "Steam",
+      "genre": "Social deduction",
+      "hours_played": 80.6,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 6,
+      "title": "ARC Raiders",
+      "platform": "Steam",
+      "genre": "Extraction shooter",
+      "hours_played": 9.5,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 7,
+      "title": "Are You Smarter Than a 5th Grader?",
+      "platform": "Xbox",
+      "genre": "Trivia / quiz",
+      "hours_played": 0.18333333333333332,
+      "rating": 6.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 8,
+      "title": "Arena Breakout: Infinite",
+      "platform": "Steam",
+      "genre": "Extraction FPS",
+      "hours_played": 26.9,
+      "rating": 7.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 9,
+      "title": "As Dusk Falls",
+      "platform": "Steam",
+      "genre": "Interactive drama",
+      "hours_played": 7.7,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 10,
+      "title": "Assassin's Creed Brotherhood",
+      "platform": "Steam",
+      "genre": "Stealth action-adventure",
+      "hours_played": 3.8,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 11,
+      "title": "Assassin's Creed II",
+      "platform": "Steam",
+      "genre": "Stealth action-adventure",
+      "hours_played": 24.8,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 12,
+      "title": "Backrooms: Escape Together",
+      "platform": "Steam",
+      "genre": "Co-op survival horror",
+      "hours_played": 4.9,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 13,
+      "title": "Balatro",
+      "platform": "Steam",
+      "genre": "Poker roguelike",
+      "hours_played": 107.5,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 14,
+      "title": "Baldur's Gate 3",
+      "platform": "Steam",
+      "genre": "Turn-based RPG",
+      "hours_played": 72.9,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 15,
+      "title": "BattleBlock Theater",
+      "platform": "Steam",
+      "genre": "Co-op puzzle-platformer",
+      "hours_played": 2.3,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 16,
+      "title": "Battlefield 6",
+      "platform": "Steam",
+      "genre": "Military FPS",
+      "hours_played": 15.5,
+      "rating": 6.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 17,
+      "title": "Battlefield 6 Open Beta",
+      "platform": "Steam",
+      "genre": "Military FPS (beta)",
+      "hours_played": 7.1,
+      "rating": 6.5,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 6.5‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 18,
+      "title": "Big Walk",
+      "platform": "Steam",
+      "genre": "Co-op exploration",
+      "hours_played": 1.8666666666666667,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 19,
+      "title": "Bills Must Be Paid",
+      "platform": "Steam",
+      "genre": "Incremental / casual",
+      "hours_played": 9.2,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 20,
+      "title": "Black Myth: Wukong",
+      "platform": "Steam",
+      "genre": "Action RPG",
+      "hours_played": 14.3,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 21,
+      "title": "Bloody Trapland",
+      "platform": "Steam",
+      "genre": "Precision platformer",
+      "hours_played": 1.05,
+      "rating": 8.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 22,
+      "title": "Bloody Trapland 2: Curiosity",
+      "platform": "Steam",
+      "genre": "Precision platformer",
+      "hours_played": 61.1,
+      "rating": 8.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 23,
+      "title": "BOTSU Demo",
+      "platform": "Steam",
+      "genre": "Physics sports / party",
+      "hours_played": 11.4,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 24,
+      "title": "Bully: Scholarship Edition",
+      "platform": "Steam",
+      "genre": "Open-world action-adventure",
+      "hours_played": 0.8333333333333334,
+      "rating": 8.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 25,
+      "title": "Call of Duty",
+      "platform": "Xbox",
+      "genre": "Military FPS / game hub",
+      "hours_played": 336.46666666666664,
+      "rating": 5.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 26,
+      "title": "Call of Duty: Black Ops Cold War",
+      "platform": "Xbox",
+      "genre": "Military FPS",
+      "hours_played": 293.7,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 27,
+      "title": "Call of Duty: Modern Warfare",
+      "platform": "Steam / Xbox",
+      "genre": "Military FPS",
+      "hours_played": 611.85,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 28,
+      "title": "Call of the Wild: The Angler",
+      "platform": "Epic",
+      "genre": "Fishing simulation",
+      "hours_played": null,
+      "rating": 7.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 29,
+      "title": "Candy Crush Saga",
+      "platform": "Xbox",
+      "genre": "Match-three puzzle",
+      "hours_played": null,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 30,
+      "title": "Cassette Beasts",
+      "platform": "Steam",
+      "genre": "Monster-collecting RPG",
+      "hours_played": 12.6,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 31,
+      "title": "Castle Crashers",
+      "platform": "Xbox",
+      "genre": "Beat 'em up",
+      "hours_played": 7.216666666666667,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 32,
+      "title": "Chained Together",
+      "platform": "Steam",
+      "genre": "Co-op platformer",
+      "hours_played": 6.8,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 33,
+      "title": "Cheese Rolling",
+      "platform": "Steam",
+      "genre": "Physics racing",
+      "hours_played": 0.5333333333333333,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 34,
+      "title": "Content Warning",
+      "platform": "Steam",
+      "genre": "Co-op horror",
+      "hours_played": 7.6,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 35,
+      "title": "Counter-Strike 2",
+      "platform": "Steam",
+      "genre": "Tactical FPS",
+      "hours_played": 1802.7,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 36,
+      "title": "CRACK",
+      "platform": "Steam",
+      "genre": "Co-op simulation",
+      "hours_played": 5.3,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 37,
+      "title": "Cult of the Lamb",
+      "platform": "Steam",
+      "genre": "Action roguelike / management",
+      "hours_played": 34.2,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 38,
+      "title": "Dark and Darker Playtest",
+      "platform": "Steam",
+      "genre": "Dungeon extraction RPG (playtest)",
+      "hours_played": null,
+      "rating": 6.7,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 6.7‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 39,
+      "title": "Dark Scrolls",
+      "platform": "Steam",
+      "genre": "Action platformer / roguelite",
+      "hours_played": 0.4166666666666667,
+      "rating": 5.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 40,
+      "title": "Dawson Oaks Trailer Park",
+      "platform": "Steam",
+      "genre": "Social deduction",
+      "hours_played": 21.5,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 41,
+      "title": "Dead Island 2",
+      "platform": "Steam",
+      "genre": "Zombie action RPG",
+      "hours_played": 4.6,
+      "rating": 7.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 42,
+      "title": "Deadlock",
+      "platform": "Steam",
+      "genre": "MOBA / third-person shooter",
+      "hours_played": 213.6,
+      "rating": 5.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 5.0* (marker meaning not supplied)."
+    },
+    {
+      "id": 43,
+      "title": "DELTARUNE",
+      "platform": "Steam",
+      "genre": "Story RPG / bullet hell",
+      "hours_played": 21.6,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 44,
+      "title": "Detroit: Become Human",
+      "platform": "Steam",
+      "genre": "Interactive drama",
+      "hours_played": null,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 45,
+      "title": "Disco Elysium",
+      "platform": "Steam",
+      "genre": "Detective RPG",
+      "hours_played": null,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 46,
+      "title": "Doritos Crash Course",
+      "platform": "Xbox",
+      "genre": "Obstacle-course platformer",
+      "hours_played": 6.7,
+      "rating": 7.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 47,
+      "title": "Dreadway",
+      "platform": "Steam",
+      "genre": "Co-op horror",
+      "hours_played": null,
+      "rating": 6.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 48,
+      "title": "Elden Ring",
+      "platform": "Steam",
+      "genre": "Open-world action RPG",
+      "hours_played": 135.1,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 49,
+      "title": "Ember Knights",
+      "platform": "Steam",
+      "genre": "Action roguelike",
+      "hours_played": 6.5,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 50,
+      "title": "Escape Academy",
+      "platform": "Steam",
+      "genre": "Escape-room puzzle",
+      "hours_played": 4.1,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 51,
+      "title": "Exit Together Demo",
+      "platform": "Steam",
+      "genre": "Co-op horror puzzle (demo)",
+      "hours_played": null,
+      "rating": 7.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 7.0‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 52,
+      "title": "Fall Guys",
+      "platform": "Steam / Epic",
+      "genre": "Party platformer",
+      "hours_played": 51.25,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 53,
+      "title": "Far Far West",
+      "platform": "Steam",
+      "genre": "Co-op extraction FPS",
+      "hours_played": 18.5,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 54,
+      "title": "First Class Trouble",
+      "platform": "Steam",
+      "genre": "Social deduction / survival",
+      "hours_played": 11.5,
+      "rating": 7.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 55,
+      "title": "Football Simulator",
+      "platform": "Steam",
+      "genre": "American football simulation",
+      "hours_played": 2.1,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 56,
+      "title": "Fortnite",
+      "platform": "Epic / Xbox",
+      "genre": "Battle royale / sandbox",
+      "hours_played": 176.81666666666666,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 57,
+      "title": "FragPunk",
+      "platform": "Steam",
+      "genre": "Hero FPS",
+      "hours_played": 5.8,
+      "rating": 7.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 58,
+      "title": "Gamble With Your Friends",
+      "platform": "Steam",
+      "genre": "Co-op casino / roguelike",
+      "hours_played": 5.4,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 59,
+      "title": "Game Dev Tycoon",
+      "platform": "Steam",
+      "genre": "Business simulation",
+      "hours_played": 12.2,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 60,
+      "title": "Gang Beasts",
+      "platform": "Steam",
+      "genre": "Party brawler",
+      "hours_played": 5.6,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 61,
+      "title": "Garry's Mod",
+      "platform": "Steam",
+      "genre": "Sandbox",
+      "hours_played": 2.4,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 62,
+      "title": "Gauntlet",
+      "platform": "Steam",
+      "genre": "Hack-and-slash / dungeon crawler",
+      "hours_played": 0.6833333333333333,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 63,
+      "title": "Gears of War: Judgment",
+      "platform": "Xbox",
+      "genre": "Third-person cover shooter",
+      "hours_played": 2.1666666666666665,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 64,
+      "title": "Goat Simulator 3",
+      "platform": "Xbox",
+      "genre": "Sandbox / comedy",
+      "hours_played": 2.033333333333333,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 65,
+      "title": "Golf It!",
+      "platform": "Steam",
+      "genre": "Mini golf / sports",
+      "hours_played": 0.4,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 66,
+      "title": "Golf With Your Friends",
+      "platform": "Steam",
+      "genre": "Mini golf / sports",
+      "hours_played": 11.9,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 67,
+      "title": "Guilty as Sock!",
+      "platform": "Steam",
+      "genre": "Party / role-playing",
+      "hours_played": 4.6,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 68,
+      "title": "Half Sword Playtest",
+      "platform": "Steam",
+      "genre": "Physics fighting (playtest)",
+      "hours_played": 1.0333333333333334,
+      "rating": 7.1,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 7.1‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 69,
+      "title": "Halo: The Master Chief Collection",
+      "platform": "Xbox",
+      "genre": "Military FPS collection",
+      "hours_played": 1.8833333333333333,
+      "rating": 9.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 70,
+      "title": "HAM: The Game",
+      "platform": "Steam",
+      "genre": "Co-op factory management",
+      "hours_played": 1.1833333333333333,
+      "rating": 6.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 71,
+      "title": "Heavy Rain",
+      "platform": "Steam",
+      "genre": "Interactive drama",
+      "hours_played": 7.7,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 72,
+      "title": "Helldivers 2",
+      "platform": "Steam",
+      "genre": "Co-op third-person shooter",
+      "hours_played": 31.4,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 73,
+      "title": "Hellish Quart",
+      "platform": "Steam",
+      "genre": "Historical sword fighting",
+      "hours_played": 0.7,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 74,
+      "title": "Heroes of Hammerwatch",
+      "platform": "Steam",
+      "genre": "Action roguelike",
+      "hours_played": 8.2,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 75,
+      "title": "House Flipper",
+      "platform": "Steam",
+      "genre": "Renovation simulation",
+      "hours_played": null,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 76,
+      "title": "Iron Brigade",
+      "platform": "Xbox",
+      "genre": "Tower defense / mech action",
+      "hours_played": null,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 77,
+      "title": "J-Jump Arena",
+      "platform": "Steam",
+      "genre": "Turn-based arena action",
+      "hours_played": 0.31666666666666665,
+      "rating": 7.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 78,
+      "title": "Killer Frequency",
+      "platform": "Steam",
+      "genre": "Horror adventure",
+      "hours_played": 8.2,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 79,
+      "title": "L.A. Noire",
+      "platform": "Steam",
+      "genre": "Detective adventure",
+      "hours_played": 11.9,
+      "rating": 8.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 80,
+      "title": "LEGO Batman: Legacy of the Dark Knight",
+      "platform": "Steam",
+      "genre": "Action-adventure",
+      "hours_played": 19.4,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 81,
+      "title": "LEGO Harry Potter Collection",
+      "platform": "Xbox",
+      "genre": "Action-adventure",
+      "hours_played": 2.35,
+      "rating": 7.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 82,
+      "title": "LEGO Party!",
+      "platform": "Steam",
+      "genre": "Party / minigames",
+      "hours_played": 4.1,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 83,
+      "title": "LEGO Pirates of the Caribbean",
+      "platform": "Xbox",
+      "genre": "Action-adventure",
+      "hours_played": 34.516666666666666,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 84,
+      "title": "LEGO Star Wars: The Skywalker Saga",
+      "platform": "Steam",
+      "genre": "Action-adventure",
+      "hours_played": null,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 85,
+      "title": "LEGO Voyagers",
+      "platform": "Steam",
+      "genre": "Co-op puzzle-adventure",
+      "hours_played": 1.9833333333333334,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 86,
+      "title": "Let's Cook It!",
+      "platform": "Steam",
+      "genre": "Cooking / management",
+      "hours_played": null,
+      "rating": 10.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 10.0† (marker meaning not supplied)."
+    },
+    {
+      "id": 87,
+      "title": "Lethal Company",
+      "platform": "Steam",
+      "genre": "Co-op survival horror",
+      "hours_played": 24.5,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 88,
+      "title": "Level Zero: Extraction - Playtest",
+      "platform": "Steam",
+      "genre": "Extraction shooter / horror (playtest)",
+      "hours_played": 1.1833333333333333,
+      "rating": 5.1,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 5.1‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 89,
+      "title": "Liar's Bar",
+      "platform": "Steam",
+      "genre": "Bluffing / party",
+      "hours_played": 23.7,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 90,
+      "title": "LOCKDOWN Protocol",
+      "platform": "Steam",
+      "genre": "Social deduction",
+      "hours_played": 2.7,
+      "rating": 8.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 91,
+      "title": "Machine Party",
+      "platform": "Steam",
+      "genre": "Horror / party",
+      "hours_played": 1.6333333333333333,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 92,
+      "title": "Mafia: Definitive Edition",
+      "platform": "Steam",
+      "genre": "Crime action-adventure",
+      "hours_played": 3.9,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 93,
+      "title": "Mage Arena",
+      "platform": "Steam",
+      "genre": "Fantasy arena FPS",
+      "hours_played": 1.7,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 94,
+      "title": "Mama's Sleeping Angels",
+      "platform": "Steam",
+      "genre": "Co-op horror adventure",
+      "hours_played": null,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 95,
+      "title": "Manifold Garden",
+      "platform": "Steam",
+      "genre": "First-person puzzle",
+      "hours_played": 5.4,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 96,
+      "title": "Marbles on Stream",
+      "platform": "Steam",
+      "genre": "Marble racing / streaming",
+      "hours_played": 0.016666666666666666,
+      "rating": 8.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 97,
+      "title": "Marvel Rivals",
+      "platform": "Steam",
+      "genre": "Hero shooter",
+      "hours_played": 15.2,
+      "rating": 7.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 98,
+      "title": "MECCHA CHAMELEON",
+      "platform": "Steam",
+      "genre": "Hide-and-seek / party",
+      "hours_played": 16.9,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 99,
+      "title": "Metro 2033 Redux",
+      "platform": "Steam",
+      "genre": "Post-apocalyptic FPS",
+      "hours_played": null,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 100,
+      "title": "Metro Exodus",
+      "platform": "Steam",
+      "genre": "Post-apocalyptic FPS",
+      "hours_played": null,
+      "rating": 8.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 101,
+      "title": "Metro Exodus Enhanced Edition",
+      "platform": "Steam",
+      "genre": "Post-apocalyptic FPS",
+      "hours_played": null,
+      "rating": 8.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 102,
+      "title": "Metro: Last Light Redux",
+      "platform": "Steam",
+      "genre": "Post-apocalyptic FPS",
+      "hours_played": null,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 103,
+      "title": "Minecraft Dungeons",
+      "platform": "Steam",
+      "genre": "Action RPG / dungeon crawler",
+      "hours_played": 24.5,
+      "rating": 9.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 104,
+      "title": "Mistfall Hunter Playtest",
+      "platform": "Steam",
+      "genre": "Extraction action RPG (playtest)",
+      "hours_played": null,
+      "rating": 5.5,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 5.5‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 105,
+      "title": "Monaco: What's Yours Is Mine",
+      "platform": "Xbox",
+      "genre": "Co-op stealth / heist",
+      "hours_played": 5.85,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 106,
+      "title": "Moonlighter",
+      "platform": "Steam",
+      "genre": "Action RPG / shop management",
+      "hours_played": null,
+      "rating": 8.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 107,
+      "title": "MultiVersus",
+      "platform": "Steam",
+      "genre": "Platform fighting",
+      "hours_played": 17.8,
+      "rating": 7.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 108,
+      "title": "Need for Speed Heat",
+      "platform": "Steam",
+      "genre": "Open-world racing",
+      "hours_played": 19.9,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 109,
+      "title": "Neverwinter",
+      "platform": "Xbox",
+      "genre": "MMORPG",
+      "hours_played": 0.6666666666666666,
+      "rating": 7.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 110,
+      "title": "Not Tonight",
+      "platform": "Steam",
+      "genre": "Management / simulation",
+      "hours_played": 4.4,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 111,
+      "title": "Occlude",
+      "platform": "Steam",
+      "genre": "Card puzzle / horror",
+      "hours_played": null,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 112,
+      "title": "Oh Deer",
+      "platform": "Steam",
+      "genre": "Social deduction / hunting",
+      "hours_played": 2.1,
+      "rating": 8.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 113,
+      "title": "One-armed robber",
+      "platform": "Steam",
+      "genre": "Co-op heist FPS",
+      "hours_played": 0.3333333333333333,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 114,
+      "title": "OneShot",
+      "platform": "Steam",
+      "genre": "Puzzle-adventure",
+      "hours_played": null,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 115,
+      "title": "PEAK",
+      "platform": "Steam",
+      "genre": "Co-op climbing / adventure",
+      "hours_played": 13.5,
+      "rating": 9.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 116,
+      "title": "PICO PARK 2",
+      "platform": "Steam",
+      "genre": "Co-op puzzle-platformer",
+      "hours_played": 4.0,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 117,
+      "title": "Placid Plastic Duck Simulator",
+      "platform": "Steam",
+      "genre": "Relaxing simulation",
+      "hours_played": 8.1,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 118,
+      "title": "PlateUp!",
+      "platform": "Steam",
+      "genre": "Cooking / management",
+      "hours_played": 89.6,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 119,
+      "title": "Poppy Playtime",
+      "platform": "Steam",
+      "genre": "Horror puzzle-adventure",
+      "hours_played": null,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 120,
+      "title": "Portal 2",
+      "platform": "Steam",
+      "genre": "First-person puzzle",
+      "hours_played": 2.2,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 121,
+      "title": "Portal: Revolution",
+      "platform": "Steam",
+      "genre": "First-person puzzle / mod",
+      "hours_played": null,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 122,
+      "title": "Project Playtime",
+      "platform": "Steam",
+      "genre": "Asymmetric multiplayer horror",
+      "hours_played": 0.06666666666666667,
+      "rating": 7.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 123,
+      "title": "Project Zomboid",
+      "platform": "Steam",
+      "genre": "Survival / sandbox",
+      "hours_played": 26.6,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 124,
+      "title": "Prominence Poker",
+      "platform": "Steam / Xbox",
+      "genre": "Poker",
+      "hours_played": 56.56666666666667,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 125,
+      "title": "R.E.P.O.",
+      "platform": "Steam",
+      "genre": "Co-op horror",
+      "hours_played": 20.8,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 126,
+      "title": "Red Dead Redemption 2",
+      "platform": "Epic",
+      "genre": "Open-world action-adventure",
+      "hours_played": 57.88333333333333,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 127,
+      "title": "REMATCH",
+      "platform": "Steam",
+      "genre": "Soccer / sports",
+      "hours_played": 119.6,
+      "rating": 7.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 128,
+      "title": "REMATCH BETA TEST",
+      "platform": "Steam",
+      "genre": "Soccer / sports (beta)",
+      "hours_played": 7.3,
+      "rating": 7.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 7.0‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 129,
+      "title": "Roadside Research",
+      "platform": "Steam",
+      "genre": "Gas station simulation",
+      "hours_played": 5.2,
+      "rating": 8.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 130,
+      "title": "Rocket League",
+      "platform": "Epic",
+      "genre": "Vehicular soccer",
+      "hours_played": 1142.0,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 131,
+      "title": "Rogue Company",
+      "platform": "Xbox",
+      "genre": "Tactical third-person shooter",
+      "hours_played": null,
+      "rating": 7.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 132,
+      "title": "ROUNDS",
+      "platform": "Steam",
+      "genre": "Arena shooter / roguelite",
+      "hours_played": 36.3,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 133,
+      "title": "RV There Yet?",
+      "platform": "Steam",
+      "genre": "Co-op driving / adventure",
+      "hours_played": 2.3,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 134,
+      "title": "Schedule I",
+      "platform": "Steam",
+      "genre": "Crime / management simulation",
+      "hours_played": 7.9,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 135,
+      "title": "ShellShock Live",
+      "platform": "Steam",
+      "genre": "Artillery strategy",
+      "hours_played": 10.5,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 136,
+      "title": "Sid Meier's Civilization VI",
+      "platform": "Steam",
+      "genre": "4X strategy",
+      "hours_played": 55.0,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 137,
+      "title": "SKALD: Against the Black Priory",
+      "platform": "Steam",
+      "genre": "Turn-based RPG",
+      "hours_played": null,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 138,
+      "title": "skate.",
+      "platform": "Steam",
+      "genre": "Skateboarding / sports",
+      "hours_played": 0.9166666666666666,
+      "rating": 6.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 139,
+      "title": "Slay the Spire 2",
+      "platform": "Steam",
+      "genre": "Roguelike deckbuilder",
+      "hours_played": 118.0,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 140,
+      "title": "SMITE",
+      "platform": "Xbox",
+      "genre": "MOBA",
+      "hours_played": 2.8,
+      "rating": 7.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 141,
+      "title": "Spacelords",
+      "platform": "Xbox",
+      "genre": "Co-op third-person shooter",
+      "hours_played": 0.4666666666666667,
+      "rating": 5.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 142,
+      "title": "Spectre Divide",
+      "platform": "Steam",
+      "genre": "Tactical FPS",
+      "hours_played": null,
+      "rating": 5.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 143,
+      "title": "SpeedRunners",
+      "platform": "Steam",
+      "genre": "Racing platformer",
+      "hours_played": 3.8,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 144,
+      "title": "SpeedRunners 2: King of Speed",
+      "platform": "Steam",
+      "genre": "Racing platformer",
+      "hours_played": 2.4,
+      "rating": 5.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 145,
+      "title": "Splitgate",
+      "platform": "Steam",
+      "genre": "Arena FPS",
+      "hours_played": 4.6,
+      "rating": 9.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 146,
+      "title": "Squad",
+      "platform": "Steam",
+      "genre": "Tactical military FPS",
+      "hours_played": 1.2166666666666666,
+      "rating": 8.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 147,
+      "title": "Squad - Public Testing",
+      "platform": "Steam",
+      "genre": "Tactical military FPS (test build)",
+      "hours_played": null,
+      "rating": 8.3,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 8.3‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 148,
+      "title": "Stack Mates",
+      "platform": "Steam",
+      "genre": "Co-op puzzle-platformer",
+      "hours_played": 0.35,
+      "rating": 10.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 10.0† (marker meaning not supplied)."
+    },
+    {
+      "id": 149,
+      "title": "Stardew Valley",
+      "platform": "Xbox",
+      "genre": "Farming / life simulation",
+      "hours_played": 5.466666666666667,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 150,
+      "title": "SteamWorld Dig",
+      "platform": "Steam",
+      "genre": "Mining / platform adventure",
+      "hours_played": null,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 151,
+      "title": "Streets of Rogue",
+      "platform": "Steam",
+      "genre": "Action roguelike / sandbox",
+      "hours_played": 4.8,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 152,
+      "title": "Strikers Club",
+      "platform": "Steam",
+      "genre": "Soccer / sports",
+      "hours_played": 0.4,
+      "rating": 7.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 153,
+      "title": "Super Auto Pets",
+      "platform": "Steam",
+      "genre": "Auto battler",
+      "hours_played": 68.7,
+      "rating": 9.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 154,
+      "title": "Super Battle Golf",
+      "platform": "Steam",
+      "genre": "Golf / party",
+      "hours_played": 0.6,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 155,
+      "title": "Supermarket Together",
+      "platform": "Steam",
+      "genre": "Supermarket simulation",
+      "hours_played": null,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 156,
+      "title": "Tabletop Simulator",
+      "platform": "Steam",
+      "genre": "Tabletop / sandbox",
+      "hours_played": 12.6,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 157,
+      "title": "TCG Card Shop Simulator: Prologue",
+      "platform": "Steam",
+      "genre": "Shop management simulation",
+      "hours_played": 7.8,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 158,
+      "title": "Tell Me Why",
+      "platform": "Steam",
+      "genre": "Narrative adventure",
+      "hours_played": null,
+      "rating": 8.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 159,
+      "title": "Terraria",
+      "platform": "Steam",
+      "genre": "Sandbox / survival",
+      "hours_played": 5.4,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 160,
+      "title": "The Binding of Isaac: Rebirth",
+      "platform": "Steam",
+      "genre": "Action roguelike",
+      "hours_played": 6.1,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 161,
+      "title": "The Escapists 2",
+      "platform": "Steam / Xbox",
+      "genre": "Prison escape / strategy",
+      "hours_played": 20.65,
+      "rating": 9.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 162,
+      "title": "THE FINALS",
+      "platform": "Steam",
+      "genre": "Arena FPS",
+      "hours_played": 4.9,
+      "rating": 8.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 163,
+      "title": "The Jackbox Party Pack 10",
+      "platform": "Xbox",
+      "genre": "Party / trivia",
+      "hours_played": 10.65,
+      "rating": 6.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 164,
+      "title": "The Jackbox Party Pack 5",
+      "platform": "Steam",
+      "genre": "Party / trivia",
+      "hours_played": 4.3,
+      "rating": 9.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 165,
+      "title": "The Jackbox Party Pack 7",
+      "platform": "Xbox",
+      "genre": "Party / trivia",
+      "hours_played": 6.65,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 166,
+      "title": "The Jackbox Party Pack 8",
+      "platform": "Xbox",
+      "genre": "Party / trivia",
+      "hours_played": 27.933333333333334,
+      "rating": 9.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 167,
+      "title": "The Last of Waifus",
+      "platform": "Steam",
+      "genre": "Third-person shooter",
+      "hours_played": null,
+      "rating": 8.0,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 168,
+      "title": "The Long Drive",
+      "platform": "Steam",
+      "genre": "Driving / survival",
+      "hours_played": 9.5,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 169,
+      "title": "The Looker",
+      "platform": "Steam",
+      "genre": "First-person puzzle",
+      "hours_played": null,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 170,
+      "title": "The Lord of the Rings: Return to Moria",
+      "platform": "Epic",
+      "genre": "Survival / crafting",
+      "hours_played": 23.433333333333334,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 171,
+      "title": "The Outer Worlds",
+      "platform": "Epic",
+      "genre": "Sci-fi action RPG",
+      "hours_played": 41.21666666666667,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 172,
+      "title": "The Outlast Trials",
+      "platform": "Steam",
+      "genre": "Co-op survival horror",
+      "hours_played": 3.4,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 173,
+      "title": "The Sims 4",
+      "platform": "Steam",
+      "genre": "Life simulation",
+      "hours_played": null,
+      "rating": 8.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 174,
+      "title": "The Stanley Parable: Ultra Deluxe",
+      "platform": "Steam",
+      "genre": "Narrative exploration",
+      "hours_played": 1.7666666666666666,
+      "rating": 9.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 175,
+      "title": "The Two of Us",
+      "platform": "Steam",
+      "genre": "Co-op platformer",
+      "hours_played": 0.2,
+      "rating": 8.4,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 176,
+      "title": "The Walking Dead",
+      "platform": "Xbox",
+      "genre": "Narrative adventure",
+      "hours_played": 1.4,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 177,
+      "title": "The Walking Dead: The Telltale Definitive Series",
+      "platform": "Steam",
+      "genre": "Narrative adventure",
+      "hours_played": 4.1,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 178,
+      "title": "Thief",
+      "platform": "Epic",
+      "genre": "Stealth action-adventure",
+      "hours_played": 12.166666666666666,
+      "rating": 6.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 179,
+      "title": "Throne and Liberty",
+      "platform": "Steam",
+      "genre": "MMORPG",
+      "hours_played": null,
+      "rating": 6.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 180,
+      "title": "tModLoader",
+      "platform": "Steam",
+      "genre": "Modding tool / sandbox",
+      "hours_played": 1.3666666666666667,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 181,
+      "title": "TOEM",
+      "platform": "Steam",
+      "genre": "Photography / puzzle-adventure",
+      "hours_played": 0.5166666666666667,
+      "rating": 9.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 182,
+      "title": "Tom Clancy's Rainbow Six Siege",
+      "platform": "Steam",
+      "genre": "Tactical FPS",
+      "hours_played": 7.2,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 183,
+      "title": "Tom Clancy's Rainbow Six Siege - Test Server",
+      "platform": "Steam",
+      "genre": "Tactical FPS (test server)",
+      "hours_played": null,
+      "rating": 8.1,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 8.1‡ (marker meaning not supplied)."
+    },
+    {
+      "id": 184,
+      "title": "Trackmania",
+      "platform": "Steam / Xbox",
+      "genre": "Racing",
+      "hours_played": 10.85,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 185,
+      "title": "Ultimate Chicken Horse",
+      "platform": "Steam / Xbox",
+      "genre": "Party platformer",
+      "hours_played": 47.416666666666664,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 186,
+      "title": "Ultimate Sheep Raccoon",
+      "platform": "Steam",
+      "genre": "Party bike racing",
+      "hours_played": 1.5666666666666667,
+      "rating": 4.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 187,
+      "title": "Undertale",
+      "platform": "Steam",
+      "genre": "Story RPG / bullet hell",
+      "hours_played": 7.2,
+      "rating": 9.6,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 188,
+      "title": "UNO",
+      "platform": "Xbox",
+      "genre": "Card game",
+      "hours_played": 24.966666666666665,
+      "rating": 6.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 189,
+      "title": "Vampire Survivors",
+      "platform": "Steam",
+      "genre": "Action roguelite / survival",
+      "hours_played": null,
+      "rating": 9.8,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 190,
+      "title": "VEILED EXPERTS",
+      "platform": "Steam",
+      "genre": "Tactical third-person shooter",
+      "hours_played": 1.1166666666666667,
+      "rating": 6.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 191,
+      "title": "Viewfinder",
+      "platform": "Steam",
+      "genre": "Perspective puzzle",
+      "hours_played": 4.5,
+      "rating": 9.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 192,
+      "title": "Viva Piñata: Trouble in Paradise",
+      "platform": "Xbox",
+      "genre": "Garden / life simulation",
+      "hours_played": 7.533333333333333,
+      "rating": 8.2,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 193,
+      "title": "Wallpaper Engine",
+      "platform": "Steam",
+      "genre": "Desktop software",
+      "hours_played": 236.9,
+      "rating": 9.7,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 194,
+      "title": "We Were Here",
+      "platform": "Steam",
+      "genre": "Co-op puzzle",
+      "hours_played": null,
+      "rating": 8.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 195,
+      "title": "Wildgate",
+      "platform": "Steam",
+      "genre": "Space extraction shooter",
+      "hours_played": 40.2,
+      "rating": 7.9,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 196,
+      "title": "Wizzo PopOut",
+      "platform": "Steam",
+      "genre": "Arena shooter / party",
+      "hours_played": null,
+      "rating": 5.0,
+      "date_added": "2026-11-27",
+      "notes": "Original rating annotation: 5.0* (marker meaning not supplied)."
+    },
+    {
+      "id": 197,
+      "title": "Worms W.M.D",
+      "platform": "Steam",
+      "genre": "Artillery strategy",
+      "hours_played": 2.7,
+      "rating": 8.3,
+      "date_added": "2026-11-27",
+      "notes": null
+    },
+    {
+      "id": 198,
+      "title": "Yes, Your Grace",
+      "platform": "Steam",
+      "genre": "Kingdom management / RPG",
+      "hours_played": 6.5,
+      "rating": 8.5,
+      "date_added": "2026-11-27",
+      "notes": null
+    }
+  ]
+}
